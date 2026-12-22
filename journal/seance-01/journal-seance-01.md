@@ -34,8 +34,9 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 14h10 | 1 | Remplissage des trous dans liste.html + ajout de trois nouveaux equipements |  | |
 | 14h39 | 2 | Copie de squelette HTML + Remplissage des trous sur les champs dans formulaire.html  | différence réelle entre id et name | explication avec l'IA |
-| 16h30 | 3 | Identification des composants Boostraps correspondants + copie de code bootstrap et intérgation pour les pages html  | trouver les composants nécessaires | recherche avec l'aide de l'IA |
-| 17h01 | 4 | Capture des images + réponse à la question sur le remplissage  || |
+| 15h30 | 3 | Identification des composants Boostraps correspondants + copie de code bootstrap et intérgation pour les pages html  | trouver les composants nécessaires | recherche avec l'aide de l'IA |
+| 16h01 | 4 | Capture des images + réponse à la question sur le remplissage  || |
+| 16h09 | 5 | Création fiche de details: Copie du squelette + ré-utilisation des composants boutton et badges  || |
 
 ### Questions posées par le TP
 
