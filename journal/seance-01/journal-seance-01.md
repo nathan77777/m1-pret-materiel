@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 22/12/2026 14h39 |
 
 ---
 
@@ -32,8 +32,8 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 14h10 | 1 | Remplissage des trous dans liste.html, ajout de trois nouveaux equipements |  | |
-
+| 14h10 | 1 | Remplissage des trous dans liste.html + ajout de trois nouveaux equipements |  | |
+| 14h39 | 2 | Copie de squelette HTML + Remplissage des trous sur les champs dans formulaire.html  | différence réelle entre id et name | explication avec l'IA |
 
 ### Questions posées par le TP
 
@@ -43,7 +43,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse :  la différence c'est que id sert à identifier un élément html, mais un name sert à identifier la valeur d'un champs dans un formulaire. On utilise name dans PHP pour récupérer les valeurs des champs par POST ou GET.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
@@ -57,25 +57,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie 2 / niveau** :
 - **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Prompt envoyé** : corriges-moi si je me trompes: en html, la différence entre name et id c'est que id est unique pour chaque champs sémantique, mais on peut avoit plusieurs names. id est aussi plutot utilisé coté css on utilise name dans php, mais on peut utiliser id aussi si besoin.
+- **Réponse retenue** (résumé) : id identifie un élément, name identifie une donnée dans le formulaire.
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
-- **Apprentissage** :
+- **Apprentissage** (une phrase, avec vos mots) : id designe le composat html lui même (balise + contenu), mais name récupère la valeur.
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
