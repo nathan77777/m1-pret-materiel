@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | 22/12/2026 14h39 |
+| **Dernier commit** | 22/12/2026 14h56 |
 
 ---
 
@@ -58,12 +58,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 1
 
 - **Partie 2 / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
+- **Essai seul avant le prompt** (durée, résultat) : 5 min
 - **Prompt envoyé** : corriges-moi si je me trompes: en html, la différence entre name et id c'est que id est unique pour chaque champs sémantique, mais on peut avoit plusieurs names. id est aussi plutot utilisé coté css on utilise name dans php, mais on peut utiliser id aussi si besoin.
 - **Réponse retenue** (résumé) : id identifie un élément, name identifie une donnée dans le formulaire.
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
-- **Apprentissage** (une phrase, avec vos mots) : id designe le composat html lui même (balise + contenu), mais name récupère la valeur.
+- **Apprentissage** : id designe le composant html lui même (balise + contenu), mais name récupère la valeur.
+
+
+### Échange n° 2
+
+- **Partie 3 / niveau 1** :
+- **Essai seul avant le prompt**: 20 min
+- **Prompt envoyé** : Donnes-moi les mots clés des composants Bootstraps pour réaliser les consignes 1 à 7 dans la partie 3 ici. 
+- **Réponse retenue** (résumé) : chercher une classe avec le mot clé "navbar-expand-md", "navbar-toggler", "navbar-collapse" pour la navigation, "badge" pour les pastille couleurs, etc.  
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** : vérification des noms de classes dans le doc officiel Bootstrap.
+- **Apprentissage** : dans bootstrap, il existe déjà des composants qui gère à la fois le style sur mobile et écran plus large en pc (cas du boutton de repli sur mobile pour le nav ici).
 
 
 ---
