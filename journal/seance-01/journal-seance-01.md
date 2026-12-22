@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | 22/12/2026 14h56 |
+| **Dernier commit** | 22/12/2026 16h43 |
 
 ---
 
@@ -35,6 +35,7 @@ Une ligne par étape, remplie pendant le travail.
 | 14h10 | 1 | Remplissage des trous dans liste.html + ajout de trois nouveaux equipements |  | |
 | 14h39 | 2 | Copie de squelette HTML + Remplissage des trous sur les champs dans formulaire.html  | différence réelle entre id et name | explication avec l'IA |
 | 16h30 | 3 | Identification des composants Boostraps correspondants + copie de code bootstrap et intérgation pour les pages html  | trouver les composants nécessaires | recherche avec l'aide de l'IA |
+| 17h01 | 4 | Capture des images + réponse à la question sur le remplissage  || |
 
 ### Questions posées par le TP
 
@@ -48,13 +49,12 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : la navigation se replie à la largeur 992px ici car on utilise lg dans le navbar, or la valeur de lg c'est >= 992px dans Boostrap.
 
 ---
 
 ## 3. Journal IA
 
-Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
 ### Échange n° 1
 
