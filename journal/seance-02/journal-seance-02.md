@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | 22/12/2026 à 20h |
+| **Dernier commit** | 23/12/2026 à 10h28 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 11h | 1 | remplissage des codes et requêtes sql vides | difficultés à comprendre les roles de chaque codes dans init et db | demande d'explication par l'IA |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : lors de la premère fois, php init crée le dossier data (entre dans la condition if(!is_dir(...))), crée la connexion PDO mais la seconde fois on ouvre la connexion déjà existante et re utilise le dossier data. Sqlite n'est pas versionné car il est listé dans .gitignore donc il est ignoré.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
@@ -102,23 +102,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie 1 / niveau 1** :
+- **Essai seul avant le prompt** (15 minutes, erreur) : j'ai essayé d'utiliser prepare() et execute() dans init.php.
+- **Prompt envoyé** : Explique le fonctionnement de init.php ici et expliques pourquoi mon code est incorrect.
+- **Réponse retenue**  : prepare() et execute() sont mal utilisées ici.
 - **Réponse rejetée ou modifiée**, avec la raison :
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Apprentissage** : exec execute des requêtes sql bruts avec de nombreuses requêtes, query et fetch permettent principalement d'executer une requête à la fois. 
 
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
