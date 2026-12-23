@@ -6,7 +6,7 @@
 | **Nom et prénom** | ANDRIANIAINA Diay Nathan |
 | **Date** | 22/12/2026 |
 | **Durée réelle** | |
-| **Dépôt public** | |
+| **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | 22/12/2026 16h43 |
 
@@ -161,7 +161,7 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 - [X] Pages validées sans erreur
 - [X] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [X] Journal placé dans `journal/seance-01/` du dépôt public
+- [X] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [X] Sources placées dans `seance-01/`, commits poussés
+- [X] Tag `seance-01` créé et poussé
