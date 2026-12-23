@@ -1,3 +1,11 @@
+<?php 
+  require __DIR__ . '/inc/db.php';
+
+  $pdo = connecter();
+  $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -38,19 +46,14 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>VP-001</td><td>Vidéoprojecteur</td><td><span class="badge bg-success">Disponible</span></td>
-              <td> <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a></td>
-            </tr>        <tr>
-              <td>VP-002</td><td>Cable</td><td><span class="badge bg-warning">Prêté</span></td>
-              <td> <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a></td>
-            </tr>        <tr>
-              <td>VP-003</td><td>Pointeur laser</td><td><span class="badge bg-success">Disponible</span></td>
-              <td> <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a></td>
-            </tr>        <tr>
-              <td>VP-004</td><td>Ordinateur</td><td><span class="badge bg-danger">En panne</span></td>
-              <td> <a href="detail.php" class="btn btn-sm btn-outline-primary">Voir</a></td>
-            </tr>
+              <?php foreach ($equipements as $eq): ?>
+                <tr>
+                  <td><?= e($eq['reference']) ?></td>
+                  <td><?= e($eq['designation']) ?></td>
+                  <td><?= e($eq['etat']) ?></td>
+                  <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+                </tr>
+            <?php endforeach; ?>
           </tbody>
         </table>
 </main>

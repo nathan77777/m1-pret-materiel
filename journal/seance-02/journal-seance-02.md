@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 11h | 1 | remplissage des codes et requêtes sql vides | difficultés à comprendre les roles de chaque codes dans init et db | demande d'explication par l'IA |
-| | 2 | | | |
+| 19h19 | 2 | ajoute les codes manquants + repondre au question journal | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -47,7 +47,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : les balises php `<?= ... ?>` et `<?php echo ... ?>` font exactement la meme chose: ils affichent les valeurs d'une variable php. On fait `(int)` devant `$eq['id']` car on veut passer la valeur en format int sur le lien, et donc un cast explicite sur id est necessaire.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
