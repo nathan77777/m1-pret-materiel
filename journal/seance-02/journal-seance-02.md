@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | 23/12/2026 à 10h28 |
+| **Dernier commit** | 23/12/2026 à 19h21 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 11h | 1 | remplissage des codes et requêtes sql vides | difficultés à comprendre les roles de chaque codes dans init et db | demande d'explication par l'IA |
-| 19h19 | 2 | ajoute les codes manquants + repondre au question journal | | |
+| 19h19 | 2 | ajoute les codes manquants + ajout fonction pour verifier la classe css pour la pastille + repondre au question journal | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
