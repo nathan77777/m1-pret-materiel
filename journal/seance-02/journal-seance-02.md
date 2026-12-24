@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : après un enregistrement, on est redirigé vers `liste.php`, donc F5 recharge juste la liste et rien n'est enregistré en plus. Sans redirection, F5 renverrait le formulaire (POST) une deuxième fois, donc le résultat ne serait pas le même.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 

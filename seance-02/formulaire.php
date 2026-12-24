@@ -83,7 +83,7 @@
     $erreurs = validate_form($pdo, $_POST);
     if ($erreurs === []) {
       if (enregistrer_pret($pdo, $_POST)) {
-        header('Location: detail.php');
+        header('Location: liste.php');
         exit;
       }
       $erreurs[] = "Cet équipement n'est plus disponible.";
@@ -140,12 +140,12 @@
 
       <div class="mb-3">
         <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
-        <input type="text" id="emprunteur" name="emprunteur" class="form-control" value="<?= e($_POST['emprunteur'] ?? '') ?>" required>
+        <input type="text" id="emprunteur" name="emprunteur" class="form-control" value="<?= e($_POST['emprunteur'] ?? '') ?>">
       </div>
 
       <div class="mb-3">
         <label for="email" class="form-label">E-mail</label>
-        <input type="email" id="email" name="email" class="form-control" value="<?= e($_POST['email'] ?? '') ?>" required>
+        <input type="email" id="email" name="email" class="form-control" value="<?= e($_POST['email'] ?? '') ?>">
       </div>
 
       <div class="mb-3">
@@ -160,11 +160,11 @@
       <div class="row">
         <div class="col-md-6 mb-3">
           <label for="date_sortie" class="form-label">Date de sortie</label>
-          <input type="date" id="date_sortie" name="date_sortie" class="form-control" value="<?= e($_POST['date_sortie'] ?? '') ?>" required>
+          <input type="date" id="date_sortie" name="date_sortie" class="form-control" value="<?= e($_POST['date_sortie'] ?? '') ?>">
         </div>
         <div class="col-md-6 mb-3">
           <label for="date_retour" class="form-label">Retour prévu</label>
-          <input type="date" id="date_retour" name="date_retour" class="form-control" value="<?= e($_POST['date_retour'] ?? '') ?>" required>
+          <input type="date" id="date_retour" name="date_retour" class="form-control" value="<?= e($_POST['date_retour'] ?? '') ?>">
         </div>
       </div>
 
