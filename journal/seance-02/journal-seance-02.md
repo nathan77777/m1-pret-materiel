@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | 24/12/2026 à 18h47 |
+| **Dernier commit** | 24/12/2026 à 19h02 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -81,10 +81,26 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 ### Expérience A : injection SQL
 
 - **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+
+  ```php
+  $sql = "SELECT * FROM equipements WHERE reference = '" . $recherche . "' ORDER BY reference";
+  $equipements = $pdo->query($sql)->fetchAll();
+  ```
+
+- **Recherche normale** (valeur saisie et résultat) : `VP-001` : une seule ligne affichée, VP-001 Vidéoprojecteur.
+- **Recherche `' OR '1'='1`** : requête obtenue, resultat affiche, explication :
+  - Requête obtenue : `SELECT * FROM equipements WHERE reference = '' OR '1'='1' ORDER BY reference`
+  - Résultat affiche : les 4 équipements (CA-007, PC-014, RP-003, VP-001).
+  - Explication : la premiere apostrophe saisie ferme le texte SQL, donc la suite est lue comme du code SQL. `'1'='1'` est toujours vrai, donc toutes les lignes sont renvoyées.
 - **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+
+  ```php
+  $stmt = $pdo->prepare('SELECT * FROM equipements WHERE reference = ? ORDER BY reference');
+  $stmt->execute([$recherche]);
+  $equipements = $stmt->fetchAll();
+  ```
+
+- **Résultat après correction** : `' OR '1'='1` affiche « Aucun equipement trouve. » car la saisie est traite comme une simple ref. `VP-001` affiche toujours une seule ligne
 
 ### Expérience B : faille XSS
 

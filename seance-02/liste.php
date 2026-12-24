@@ -2,7 +2,22 @@
   require __DIR__ . '/inc/db.php';
 
   $pdo = connecter();
-  $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+  // référence recherchée (paramètre q de l'URL), vide = on affiche tout
+  $recherche = trim($_GET['q'] ?? '');
+  if ($recherche === '') {
+    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+  } else {
+    // (experience A, injection SQL)
+    // la saisie est collee dans le SQL, donc ' OR '1'='1 renvoie tous les equipements
+    // $sql = "SELECT * FROM equipements WHERE reference = '" . $recherche . "' ORDER BY reference";
+    // $equipements = $pdo->query($sql)->fetchAll();
+
+    // requete preparee : la valeur saisie est envoyee a part, elle ne peut pas modifier le SQL
+    $stmt = $pdo->prepare('SELECT * FROM equipements WHERE reference = ? ORDER BY reference');
+    $stmt->execute([$recherche]);
+    $equipements = $stmt->fetchAll();
+  }
 
 
   // classe Bootstrap de la pastille selon l'etat d'un equipement
@@ -24,6 +39,14 @@
 
 <main class="container my-4">
         <h2>Équipements</h2>
+        <form action="liste.php" method="get" class="d-flex gap-2 my-3">
+          <label for="q" class="visually-hidden">Référence</label>
+          <input type="search" id="q" name="q" class="form-control" placeholder="Référence (ex : VP-001)" value="<?= e($recherche) ?>">
+          <button type="submit" class="btn btn-primary">Rechercher</button>
+        </form>
+        <?php if ($equipements === []): ?>
+          <p>Aucun équipement trouvé.</p>
+        <?php endif; ?>
         <table class="table table-striped table-hover">
           <thead>
             <tr>
