@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 16h20 | 4 | affichage de l'equipement et de l'historique de ses prets dans detail.php + erreur 404 si l'id est invalide + bouton Emprunter si disponible + redirection de formulaire.php vers detail.php | comment verifier que l'id dans l'url est valide ? | utilisation de is_numeric |
 | 18h27 | 5 | creation header.php et footer.php + inclusion des headers et footer dans les autres pages | | |
 | 19h03 | 6 | ajout d'une recherche par reference dans liste.php + experience A (injection SQL) + experience B (faille XSS) dans detail.php + reponse a la question du journal | l'application n'avait pas encore de recherche pour tester l'injection SQL ; dans l'experience B, le nom de l'emprunteur etait vide apres l'alerte | ajout du formulaire de recherche avec l'aide de l'IA, puis requete preparee ; explication de l'IA : le navigateur execute le contenu de `<script>` mais ne l'affiche pas, puis echappement remis avec e() |
-| | 7 | | | |
+| 19h50 | 7 | defi D (tableau de bord) : affichage du nombre d'equipements par etat dans index.php avec une seule requete GROUP BY | | |
 
 ### Questions posées par le TP
 
@@ -163,10 +163,13 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : D = Tableau de bord
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+  - Objectif : afficher sur `index.php` le nombre d'équipements par état avec une seule requête de regroupement. Style de page écrit avec l'aide de l'IA.
+  - Requête : `SELECT etat, COUNT(*) FROM equipements GROUP BY etat`. `GROUP BY` regroupe les équipements par état et `COUNT(*)` compte chaque groupe.
+  - `PDO::FETCH_KEY_PAIR` donne directement un tableau `état => nombre`.
+- **Résultat** (captures dans `journal/seance-02/captures/`) : trois cartes sur l'accueil : 1 disponible, 2 prêtés, 1 en panne, soit les 4 équipements de la base.
+- **Limites constatées** : un état sans aucun équipement n'est pas affiché, car `GROUP BY` ne crée pas de groupe vide. La requête SQL est aussi écrite directement dans la page.
 
 ---
 
