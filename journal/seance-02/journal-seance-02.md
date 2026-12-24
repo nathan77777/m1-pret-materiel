@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | 24/12/2026 à 15h37 |
+| **Dernier commit** | 24/12/2026 à 16h20 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -34,7 +34,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 11h | 1 | remplissage des codes et requêtes sql vides | difficultés à comprendre les roles de chaque codes dans init et db | demande d'explication par l'IA |
 | 19h19 | 2 | ajoute les codes manquants + ajout fonction pour verifier la classe css pour la pastille + repondre au question journal | | |
 | 14h57 | 3 | integration base de donnees avec la liste deroulante + creation fonction de validation formulaire + creation fonction enregistrer_pret | comment distinguer que le fichier a ete appele par POST ou GET ? | chercher la reponse sur le web |
-| | 4 | | | |
+| 16h20 | 4 | affichage de l'equipement et de l'historique de ses prets dans detail.php + erreur 404 si l'id est invalide + bouton Emprunter si disponible + redirection de formulaire.php vers detail.php | comment verifier que l'id dans l'url est valide ? | utilisation de is_numeric |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |

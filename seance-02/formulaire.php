@@ -83,7 +83,7 @@
     $erreurs = validate_form($pdo, $_POST);
     if ($erreurs === []) {
       if (enregistrer_pret($pdo, $_POST)) {
-        header('Location: liste.php');
+        header('Location: detail.php?id=' . (int) $_POST['equipement']);
         exit;
       }
       $erreurs[] = "Cet équipement n'est plus disponible.";
