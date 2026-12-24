@@ -65,8 +65,7 @@
         <ul>
           <?php foreach ($prets as $pret): ?>
             <li>
-              <?= e($pret['emprunteur']) ?> . <?= e($pret['date_sortie']) ?> -> <?= e($pret['date_retour_prevue']) ?>
-              <?php if ($pret['date_retour_effective'] !== null): ?>
+<?= e($pret['emprunteur']) ?> . <?= e($pret['date_sortie']) ?> -> <?= e($pret['date_retour_prevue']) ?>              <?php if ($pret['date_retour_effective'] !== null): ?>
                 (rendu le <?= e($pret['date_retour_effective']) ?>)
               <?php endif; ?>
             </li>

@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | 24/12/2026 à 19h02 |
+| **Dernier commit** | 24/12/2026 à 19h15 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 14h57 | 3 | integration base de donnees avec la liste deroulante + creation fonction de validation formulaire + creation fonction enregistrer_pret | comment distinguer que le fichier a ete appele par POST ou GET ? | chercher la reponse sur le web |
 | 16h20 | 4 | affichage de l'equipement et de l'historique de ses prets dans detail.php + erreur 404 si l'id est invalide + bouton Emprunter si disponible + redirection de formulaire.php vers detail.php | comment verifier que l'id dans l'url est valide ? | utilisation de is_numeric |
 | 18h27 | 5 | creation header.php et footer.php + inclusion des headers et footer dans les autres pages | | |
-| | 6 | | | |
+| 19h03 | 6 | ajout d'une recherche par reference dans liste.php + experience A (injection SQL) + experience B (faille XSS) dans detail.php + reponse a la question du journal | l'application n'avait pas encore de recherche pour tester l'injection SQL ; dans l'experience B, le nom de l'emprunteur etait vide apres l'alerte | ajout du formulaire de recherche avec l'aide de l'IA, puis requete preparee ; explication de l'IA : le navigateur execute le contenu de `<script>` mais ne l'affiche pas, puis echappement remis avec e() |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -59,7 +59,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : non, mais cela pourrait deja etre suffisant pour se projeter d'injection sql par manipulation de requete. Par contre, elle ne protège pas contre la faille XSS : dans l'expérience B, le pret a ete enregistre avec une requête préparé, et pourtant le script s'est exécuté à l'affichage. Les deux ne sont donc pas interchangeables car la requête préparée protège la base de données au moment d'exécuter le SQL, alors que l'échappement HTML (`htmlspecialchars`, via `e()`) protège la page au moment de l'affichage.
 
 ---
 
@@ -104,11 +104,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : `<?= $pret['emprunteur'] ?>` (dans `detail.php`)
+- **Valeur enregistrée** : `<script>alert('XSS')</script>` comme nom de l'emprunteur
+- **Comportement observé dans la page** : une petite alerte contenant le texte « XSS » s'affiche à l'ouverture de `detail.php`, et le nom de l'emprunteur est vide dans l'historique.
+- **Explication** : sans échappement, le navigateur lit le nom comme une vraie balise `<script>` et exécute son code. Le nom paraît vide car le contenu d'une balise `<script>` n'est pas affiché.
+- **Correction appliquée et résultat** : `<?= e($pret['emprunteur']) ?>`. La fonction `e()` utilise `htmlspecialchars`, qui transforme par exemple `<` en `&lt;`. Il n'y a plus d'alerte : la balise `<script>alert('XSS')</script>` s'affiche comme un simple texte à la place du nom.
 
 ---
 
@@ -126,6 +126,26 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
 - **Apprentissage** : exec execute des requêtes sql bruts avec de nombreuses requêtes, query et fetch permettent principalement d'executer une requête à la fois. 
 
+
+### Échange n° 2
+
+- **Partie 5** : header et footer partagés
+- **Essai seul avant le prompt** : création des fichiers `header.php` et `footer.php` dans `inc/`.
+- **Prompt envoyé** : J'aimerais que tu migres le code header et footer des autres pages dedans et qu'elles partagent cela à l'aide de include.
+- **Réponse retenue** : migration faite par l'IA. Chaque page définit `$titre` et `$pageActive` avant l'include, car le titre et le lien actif changent d'une page à l'autre.
+- **Réponse rejetée ou modifiée**, avec la raison :
+- **Vérification effectuée** : lancement de l'application
+- **Apprentissage** : on peut pre-utiliser des variables en php, utiliser des variables qui ne sont pas encore declare et les declarer au moment ou on utiliser la logique par include.
+
+### Échange n° 3
+
+- **Partie 6** : injection SQL et faille XSS
+- **Essai seul avant le prompt** : 
+- **Prompt envoyé** : C'est quoi l'utilite de cette fonction e()? Pourqoui ne pas afficher directement les valeurs ?
+- **Réponse retenue** : La requête préparée protège le SQL, `e()` protège l'affichage : il faut les deux.
+- **Réponse rejetée ou modifiée**, avec la raison : une modification de `detail.php` refaite, car le fichier s'était retrouvé abîmé.
+- **Vérification effectuée** : expérience B testée dans le navigateur : alerte « XSS » sans `e()`, simple texte avec `e()`.
+- **Apprentissage** : deux points peuvent etre des entrees pour des attaques: le point pas SQL ou pas XSS. On peut securiser l'app par le formattage sur l'affichage et le formattage SQL. 
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
