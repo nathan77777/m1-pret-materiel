@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : environ 35 lignes etaient identiaues entre mes pages avant la refactorisation. la difference entre include et require c'est que `include` inclus le code dans l'autre fichier dans ce fichier, mais `require` dit plutot que ce fichier depend de l'autre pour fonctionner. nir : si on en oublie une, on a un warning. En plus, le fichier inclus partage les mêmes variables que la page, donc il peut en écraser une par erreur.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
