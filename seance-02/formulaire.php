@@ -1,3 +1,16 @@
+<?php 
+  require __DIR__ . '/inc/db.php';
+
+  $urlId = $_GET['idEquipement'];
+  // le ?? ici veut dire une valeur 'falsy' c-a-d si cest null ou autre qu'une valeur
+  $idSelected = (int) ($_GET['idEquipement'] ?? 0);
+
+  $pdo = connecter();
+  $equipements = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference")->fetchAll();
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -45,10 +58,10 @@
       <div class="mb-3">
         <label for="equipement">Équipement</label>
         <select id="equipement" name="equipement" class="form-select">
-            <option value="VP-001">Vidéoprojecteur</option>
-            <option value="VP-002">Cable</option>
-            <option value="VP-003">Pointeur laser</option>
-            <option value="VP-004">Ordinateur</option>
+          <?php foreach ($equipements as $eq): ?>
+            <?php $selected = $urlId > 0 && $urlId == (int) $eq['id']; ?>
+              <option value="<?= (int) $eq['id'] ?>" <?= $idSelected === (int) $eq['id'] ? 'selected' : '' ?>><?= e($eq['designation']) ?></option>
+          <?php endforeach; ?>
         </select>
       </div>
 
