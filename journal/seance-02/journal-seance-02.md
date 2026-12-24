@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | 23/12/2026 à 19h21 |
+| **Dernier commit** | 24/12/2026 à 15h37 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 11h | 1 | remplissage des codes et requêtes sql vides | difficultés à comprendre les roles de chaque codes dans init et db | demande d'explication par l'IA |
 | 19h19 | 2 | ajoute les codes manquants + ajout fonction pour verifier la classe css pour la pastille + repondre au question journal | | |
-| | 3 | | | |
+| 14h57 | 3 | integration base de donnees avec la liste deroulante + creation fonction de validation formulaire + creation fonction enregistrer_pret | comment distinguer que le fichier a ete appele par POST ou GET ? | chercher la reponse sur le web |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
