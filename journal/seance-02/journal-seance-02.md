@@ -157,8 +157,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
-
+| `SQLSTATE[HY000]: General error: 1 near "eau": syntax error` (`liste.php`, ligne 12), en recherchant `l'eau` | la saisie etait concatenee dans la requete, donc l'apostrophe fermait le texte SQL | requete preparee avec `?` et `execute([$recherche])` | ne jamais concatener une saisie dans une requete SQL |
 ---
 
 ## 7. Défi de niveau 3 (si réalisé)
@@ -177,59 +176,59 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET permet d'afficher les valeurs des champs sur l'url mais POST ne le permet pas, donc on utilise GET pour des valeurs qu'on veut changer rapidemenet et POST pour des valeurs plus 'secret' (ex: mdp). Dans l'app, on utilise GET ici pour la recherche par reference et POST pour le traitement de formulaire de pret.
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Une requete prepare est plus rebouste en terme de securite car il permet d'eviter les injection par SQL.
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> htmlspecialchars ici permet de regler l'affichage des valeurs en vrai texte et pas comme des contenus html. Cela a permit d'eviter des failles comme injecter des contenus non desires.
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> la redirection apres un POST reussi permet de recharger la page pour eviter le re-envoi de formulaire qui peut impliquer l'envoi de la meme formulaire plusieurs fois.
 
 **5. Différence entre `include` et `require`**
 
-> 
+> include permet d'injecter le code au moment ou on l'appele, souvent cela ne nuit pas vraiment le fonctionnement de la page. Mais require nous dit que cette page depend de l'autre fichier pour fonctionner causant une erreur au fonctionnement.
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> defaut observe 1: la logique de traitement en php et incluse dans le meme fichier que l'affichage. defaut observe 2: la connexion a la base est repetitive a chaque fois qu'on veut faire une requete et les requetes sont egalement incluses dans le fichier d'affichage.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : le terme 'injection SQL'
+- **Une notion encore floue** : faille XSS: quelles sont les autres methodes d'injections qu'on devrait prendre en compte quand on code une application?
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
+- **Part du travail assistée par l'IA** (estimation en %) : a aide a concevoir les code de traitement PHP. estimation ~60%.
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
+  1. repetition: connextion a la base
+  2. defaut: logique de traitement integre dans la partie affichage 
+  3. les requetes SQL exposees dans l'affichage
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☒ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☒ | ☐ |
+| Échappement et failles XSS | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
 - [ ] Tag `seance-02` créé et poussé
