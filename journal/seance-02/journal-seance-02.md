@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU3097 |
 | **Nom et prénom** | ANDRIANIAINA Diay Nathan |
 | **Date** | 23/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 4h |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | 24/12/2026 à 19h15 |
