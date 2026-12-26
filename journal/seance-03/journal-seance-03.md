@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 11h56 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -37,7 +37,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 1h30 | 1 | modification index.php + ajout code dans helpers.php | quelles sont les fonctions utilisees pour completer la fonction `chemin_courant()`?  | documentation avec l'IA |
+| | 1 | correction des chemins (`config.php`, `db.php`, `init.php`) + connexion unique dans `connecter()` | comment ouvrir la connexion une seule fois par requete, quel que soit le nombre d'appels a `connecter()` ? | variable `static $pdo` : la connexion est creee au premier appel puis reutilisee (aide de l'IA) |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -48,7 +49,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : apres `rtrim`, `/equipements` et `/equipements/` sont les memes (`/equipements`) car rtrim n'enleve que le slash a droite. `public` est passe en racine du serveur pour qu'on a qu'un seul point d'entree dans le projet, cela nous permet egalement de ne pas exposer directement les logiques metier et connexion a la base, qui sont dans une autre repertoire. 
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
@@ -95,23 +96,35 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie 1 / niveau 1** : 
+- **Essai seul avant le prompt (10 min, aucun résultat)** : deviner les noms de fonctions (a utilise split(?))
+- **Prompt envoyé** : quelles sont les fonctions utilisees pour completer la fonction `chemin_courant()`?
+- **Réponse retenue (résumé)** : parse_url(): fonction PHP qui permet deja de separer un url + rtrim(): pour enlever le dernier '/'
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Apprentissage (une phrase, avec vos mots)** : connaissance de parse_url(), distinction entre trim() et rtrim()
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie 1 / niveau 1** : organisation des fichiers (`src/config.php` et `src/db.php`)
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Prompt envoyé** : Tu saurais pourquoi l'inclusion des constantes dans le fichier db.php ici n'est pas coherent avec config.php ? le DB_FILE utilise toujours la constante dans la seance 2
+- **Réponse retenue (résumé)** : PHP utilise bien le `DB_FILE` de la séance 3. La confusion viendrait de l'éditeur, qui analyse les deux séances ensemble et trouve deux constantes du même nom. Corrections proposées:
+  - `db.php` : `require_once __DIR__ . '/config.php';` au lieu de `require 'config.php';`, pour ne pas dépendre du dossier courant.
+  - `config.php` : `RACINE = __DIR__ . '/..'` et `DB_FILE = RACINE . '/data/pret.sqlite'`, car `RACINE` pointe vers `src/` et non vers la racine du projet.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test par l'IA : affichage de `DB_FILE` et de `get_included_files()` après inclusion de `db.php`. Le chemin est bien dans `seance-03`, et seuls `db.php` et `config.php` de la séance 3 sont inclus.
+- **Apprentissage (une phrase, avec vos mots)** : require exécute le fichier à chaque appel, require_once vérifie d'abord si le fichier a déjà été inclus. Si oui, il ne fait rien.
+
+### Échange n° 3
+
+- **Partie 1 / niveau 1** : connexion unique à la base (`src/db.php`)
+- **Essai seul avant le prompt (10 min, résultat fausse)** : a ajoute require_once pour l'inclusion de db dans toute les pages.
+- **Prompt envoyé** : comment faire en sorte que la connexion ne soit ouverte qu'une seule fois par requête, quel que soit le nombre d'appels à connecter() ?
+- **Réponse retenue (résumé)** : déclarer `static $pdo = null;` dans `connecter()` et créer la connexion seulement si `$pdo === null`. Les appels suivants renvoient le même objet. À la fin de la requête HTTP, PHP libère la variable, donc chaque requête ouvre sa propre connexion.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : `var_dump(connecter() === connecter());` affiche `bool(true)`, donc les deux appels renvoient la même connexion.
+- **Apprentissage (une phrase, avec vos mots)** : en faite require_once ne verifie que si le fichier a deja ete inclus ou non, mais cela n'empeche pas a la fonction `connecter()` de creer une nouvelle connexion a chaque fois. La solution a donc ete de convertir $pdo en static, qui conserve sa valeur a chaque appel.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -123,7 +136,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `Uncaught Error: Failed opening required '...\seance-03/inc/db.php' (include_path='.;C:\php\pear')` (`init.php`, ligne 2) | `db.php` est passe de `inc/` a `src/`, mais `init.php` garde l'ancien chemin | `require_once __DIR__ . '/src/db.php';` | chercher les anciens chemins dans tout le projet apres un deplacement de fichier |
 
 ---
 
