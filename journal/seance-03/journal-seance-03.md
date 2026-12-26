@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | 11h56 |
+| **Dernier commit** | 13h00 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -38,8 +38,11 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 1h30 | 1 | modification index.php + ajout code dans helpers.php | quelles sont les fonctions utilisees pour completer la fonction `chemin_courant()`?  | documentation avec l'IA |
-| | 1 | correction des chemins (`config.php`, `db.php`, `init.php`) + connexion unique dans `connecter()` | comment ouvrir la connexion une seule fois par requete, quel que soit le nombre d'appels a `connecter()` ? | variable `static $pdo` : la connexion est creee au premier appel puis reutilisee (aide de l'IA) |
-| | 2 | | | |
+| |  | correction des chemins (`config.php`, `db.php`, `init.php`) + connexion unique dans `connecter()` | comment ouvrir la connexion une seule fois par requete, quel que soit le nombre d'appels a `connecter()` ? | variable `static $pdo` : la connexion est creee au premier appel puis reutilisee (aide de l'IA) |
+| 1h | 2 | definition des 6 routes dans `routes.php` | comment capturer un nombre dans l'URL ? (essai avec `(int)` dans le motif) | `(\d+)` : un ou plusieurs chiffres, captures par les parentheses (aide de l'IA) |
+| | | ecriture de `repartir()` et `erreur()` dans `router.php` | comment comparer le chemin avec le motif de chaque route ? (essai avec `match`) | `preg_match()` pour comparer, `array_map('intval', ...)` pour convertir en entiers (aide de l'IA) |
+| | | appel de `repartir()` dans `index.php` | `Call to undefined function repartir()` : `include('../src')` vise un dossier | un `require_once` par fichier (correction par l'IA, voir section 6) |
+| | | creation des actions dans `actions.php` : `action_accueil()` | comment `repartir()` trouve-t-elle les actions ? | `$action(...)` appelle la fonction dont le nom est ecrit dans `routes.php` (explication de l'IA) |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -54,6 +57,9 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
 > Réponse :
+> - L'operateur `...` deballe un tableau : chaque element devient un argument separe de la fonction. Pour `/equipements/3`, `$action(...[3])` revient a ecrire `action_detail(3)`. Pour `/equipements`, le tableau est vide, donc l'action est appelee sans argument. Le meme code marche donc pour toutes les routes.
+> - 404 veut dire que l'adresse n'existe pas (`/equipements/abc`). 405 veut dire que l'adresse existe, mais pas avec cette methode (`GET /prets/3/retour`, qui n'accepte que POST). Les distinguer indique au client ce qui est faux, l'adresse ou la methode, et simplifie le debogage.
+> - `preg_match` capture toujours du texte (`'3'`). En convertissant dans le routeur, on le fait une seule fois pour toutes les routes : les actions recoivent directement un entier (`int $id`) et n'ont plus a le convertir.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -126,6 +132,43 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : `var_dump(connecter() === connecter());` affiche `bool(true)`, donc les deux appels renvoient la même connexion.
 - **Apprentissage (une phrase, avec vos mots)** : en faite require_once ne verifie que si le fichier a deja ete inclus ou non, mais cela n'empeche pas a la fonction `connecter()` de creer une nouvelle connexion a chaque fois. La solution a donc ete de convertir $pdo en static, qui conserve sa valeur a chaque appel.
 
+### Échange n° 4
+
+- **Partie 2 / niveau 1** : capture des nombres dans les routes (`src/routes.php`)
+- **Essai seul avant le prompt (durée à compléter, résultat faux)** : utilisation de `(int)` dans les motifs : `#^/equipements/(int)$#` et `#^/prets/(int)/retour$#`.
+- **Prompt envoyé** : est ce que la definition des deux route GET sur 5 ligne et POST sur 8 ligne est ici correct? Sinon comment capturer les variables numeriques (donc Le chemin /equipements/3 doit capturer 3, le chemin /equipements/abc ne doit correspondre à rien.)
+- **Réponse retenue (résumé)** : dans une expression régulière, `(int)` cherche le texte « int » et non un nombre. Il faut `(\d+)` : `\d` est un chiffre, `+` veut dire une ou plusieurs fois, et les parenthèses capturent la valeur. `^` et `$` obligent tout le chemin à correspondre. La valeur capturée est un texte (`'3'`), à convertir ensuite en entier dans le routeur.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test par l'IA avec une copie corrigée du routeur : `/equipements/3` transmet l'entier `3` à `action_detail`, `/equipements/abc` donne 404.
+- **Apprentissage (une phrase, avec vos mots)** : methode de capture d'un nombre par l'url
+
+### Échange n° 5
+
+- **Partie 2 / niveau 1** : comparaison du chemin avec les routes (`src/router.php`)
+- **Essai seul avant le prompt (durée à compléter, résultat faux)** : utilisation de `match($motif, $chemin, $trouve)` pour la comparaison et de `array_map('redirect:', $trouve)` pour les paramètres.
+- **Prompt envoyé** : Comment comparer le pattern dans route avec le chemin fourni ?
+- **Réponse retenue (résumé)** :
+  - `preg_match($motif, $chemin, $trouve)` compare le chemin au motif : elle renvoie `1` si le chemin correspond et range les valeurs capturées dans `$trouve`. `match` est un mot réservé de PHP, une sorte de `switch`, d'où l'erreur de syntaxe.
+  - `array_map('intval', $trouve)` convertit chaque texte capturé en entier (`'3'` devient `3`).
+  - `erreur()` devra arrêter le script avec `exit`, sinon une erreur 405 est suivie d'une 404.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test par l'IA sur une copie corrigée du routeur, avec des actions factices : `GET /equipements/3` et `POST /prets/3/retour` transmettent l'entier `3`, `GET /equipements/abc` donne 404, `GET /prets/3/retour` donne 405 (suivi d'une 404 car la fonction `erreur()` factice n'avait pas de `exit`).
+- **Apprentissage (une phrase, avec vos mots)** : le fonctionnement de la fonction preg_match (qui compare un un chemin avec le pattern) et array_map (pour une conversion)
+
+### Échange n° 6
+
+- **Partie 2 / niveau 1** : appel des actions par le routeur (`src/router.php` et `src/actions.php`)
+- **Essai seul avant le prompt (durée à compléter)** : création de `action_accueil()` dans `actions.php`, sans savoir si `repartir()` pouvait la trouver.
+- **Prompt envoyé** : comment les actions sont ils trouves automatiquement par la fonction repartir ?
+- **Réponse retenue (résumé)** :
+  - `index.php` charge `actions.php` avec `require_once`. Les fonctions PHP étant globales, les actions sont ensuite utilisables dans `router.php`.
+  - `routes.php` associe chaque chemin au nom d'une action, écrit comme un simple texte (`'action_accueil'`).
+  - `repartir()` met ce texte dans `$action`. Avec `$action(...)`, PHP appelle la fonction qui porte ce nom (« fonction variable »). Le nom doit donc être le même dans `routes.php` et `actions.php`, sinon : `Call to undefined function`.
+  - Les autres actions ont été écrites par l'IA, en version provisoire (un simple `echo`).
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test de l'app sur le navigateur
+- **Apprentissage (une phrase, avec vos mots)** : index.php relie le tout par les inclusions.
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -137,6 +180,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
 | `Uncaught Error: Failed opening required '...\seance-03/inc/db.php' (include_path='.;C:\php\pear')` (`init.php`, ligne 2) | `db.php` est passe de `inc/` a `src/`, mais `init.php` garde l'ancien chemin | `require_once __DIR__ . '/src/db.php';` | chercher les anciens chemins dans tout le projet apres un deplacement de fichier |
+| `Uncaught Error: Call to undefined function repartir() in D:\ITUniversity\M1\m1-pret-materiel\seance-03\public\index.php:14` (`public/index.php`, ligne 14) | `include('../src')` vise un dossier : PHP n'inclut que des fichiers, donc `router.php`, qui definit `repartir()`, n'etait jamais charge | un `require_once __DIR__ . '/../src/...'` par fichier (`db.php`, `helpers.php`, `router.php`, `actions.php`) | inclure chaque fichier par son nom, et utiliser `require_once` plutot que `include` : le script s'arrete tout de suite sur le fichier manquant au lieu d'un simple avertissement |
 
 ---
 
