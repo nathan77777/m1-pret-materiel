@@ -83,15 +83,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
+| `GET /` | 200: page d'accueil | Oui |
+| `GET /equipements/` | 200: page liste d'equipements | Oui |
+| `GET /equipements/3?q=x` | 200: page de detail d'un equipement | Oui (car le route est programme pourne pas lire le query apres l'id) |
+| `GET /equipements/999` | 404: equipement introuvable | Oui |
+| `GET /equipements/abc` | 404: page introuvable | Oui (car le pattern dans le routes exige un id numerique) |
+| `POST /equipements` | 405: method not allowed | Oui (car POST pour equipements n'est pas enregistre dans le routes) |
+| `GET /prets/3/retour` | 405: method not allowed | Oui (pas enregistre dans routes) |
 | `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /index.php` | 409 (conflict): page avec message "ce pret est deja rendu." | Oui |
 
 ---
 
