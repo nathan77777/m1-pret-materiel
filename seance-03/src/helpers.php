@@ -35,12 +35,13 @@ function vue(string $gabarit, array $donnees = [], string $titre = ''): void
 
     // a partir d'ici, ce qui est affiche est garde en memoire au lieu d'etre envoye au navigateur
     ob_start();
-    require __DIR__ . '/../templates/' . $gabarit . '.php';
+    // ob_start() dit à PHP : au lieu d'envoyer l'affichage du gabarit, garde-le en mémoire, jusqu'à ce que ob_get_clean() me le rende pour le placer dans le layout.
+    require RACINE . '/templates/' . $gabarit . '.php';
     // recupere le texte garde en memoire et arrete la capture
     $contenu = ob_get_clean();
 
     // layout.php utilise $titre et $contenu
-    require __DIR__ . '/../templates/layout.php';
+    require RACINE . '/templates/layout.php';
 }
 
 // never : la fonction ne rend jamais la main, elle se termine toujours par exit

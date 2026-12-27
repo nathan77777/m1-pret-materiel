@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | 26/12/2026 a 13h00 |
+| **Dernier commit** | 10h17 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -182,7 +182,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
   - `ob_get_clean()` renvoie le texte gardé en mémoire et arrête la capture. Le résultat est mis dans `$contenu`, que `layout.php` affiche au bon endroit. Sans cette capture, le contenu serait envoyé avant le `<head>` et le menu.
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** : test par l'IA avec de petits gabarits de test : le contenu s'affiche bien à l'intérieur du layout, et une clé `titre` dans les données n'écrase pas `$titre`. À refaire avec les vrais gabarits, car `layout.php` est encore vide.
-- **Apprentissage (une phrase, avec vos mots)** : role de extract(), les deux autres fonctions pas encore tres clair, a revoir.
+- **Apprentissage (une phrase, avec vos mots)** : ob_start() dit à PHP : au lieu d'envoyer l'affichage du gabarit, garde-le en mémoire, jusqu'à ce que ob_get_clean() me le rende pour le placer dans le layout.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
