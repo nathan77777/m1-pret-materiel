@@ -71,7 +71,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : seul le fichier index.php est maintenant accessible directement depuis le navigateur et c'est ce fichier qui manipule les autres logiques php. Chaque ancienne page contennait le code de header et footerm et maintenant on l'a defini une seule fois dans le layout.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
