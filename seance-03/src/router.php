@@ -1,13 +1,5 @@
 <?php
 
-function erreur(int $code, string $message): never
-{
-    http_response_code($code);
-    echo $message;
-    // affichage de la page d'erreur
-    exit;
-}
-
 function repartir(string $methode, string $chemin, array $routes): void
 {
     $chemin_connu = false;

@@ -21,16 +21,6 @@
 
 
   // classe Bootstrap de la pastille selon l'etat d'un equipement
-  function classe_etat(string $etat): string
-  {
-      // match c'est l'equivalent de switch case
-      return match ($etat) {
-          'Disponible' => 'text-bg-success',
-          'Prêté'      => 'text-bg-warning',
-          'En panne'   => 'text-bg-danger',
-          default      => 'text-bg-secondary',
-      };
-  }
 
   $titre = 'Équipements';
   $pageActive = 'liste';

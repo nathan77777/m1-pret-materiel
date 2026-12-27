@@ -4,11 +4,11 @@
 |---|---|
 | **Numéro ETU** | ETU3097 |
 | **Nom et prénom** | ANDRIANIAINA Diay Nathan |
-| **Date** | 26/12/2026 |
+| **Date** | 27/12/2026 |
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | 13h00 |
+| **Dernier commit** | 26/12/2026 a 13h00 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -43,7 +43,9 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | | | ecriture de `repartir()` et `erreur()` dans `router.php` | comment comparer le chemin avec le motif de chaque route ? (essai avec `match`) | `preg_match()` pour comparer, `array_map('intval', ...)` pour convertir en entiers (aide de l'IA) |
 | | | appel de `repartir()` dans `index.php` | `Call to undefined function repartir()` : `include('../src')` vise un dossier | un `require_once` par fichier (correction par l'IA, voir section 6) |
 | | | creation des actions dans `actions.php` : `action_accueil()` | comment `repartir()` trouve-t-elle les actions ? | `$action(...)` appelle la fonction dont le nom est ecrit dans `routes.php` (explication de l'IA) |
-| | 3 | | | |
+| 1h | 3 | deplacement de `erreur()` de `router.php` vers `helpers.php` | `Cannot redeclare function erreur()` : la fonction etait restee dans les deux fichiers | suppression de la copie dans `router.php` (correction par l'IA) |
+| | | deplacement de `e()` de `db.php` vers `helpers.php` | `Cannot redeclare function e()` : meme probleme, trouve pendant les tests | suppression de la copie dans `db.php` (correction par l'IA) |
+| | | ajout de `url()`, `vue()` et `rediriger()` dans `helpers.php` | comment ecrire `url()` et `vue()` ? le role de `extract`, `ob_start` et `ob_get_clean` n'est pas encore clair | `url()` et `vue()` ecrites par l'IA, `rediriger()` verifiee et completee par l'IA, puis demande d'explication de `vue()` (voir echange n° 7) |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -168,6 +170,19 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** : test de l'app sur le navigateur
 - **Apprentissage (une phrase, avec vos mots)** : index.php relie le tout par les inclusions.
+
+### Échange n° 7
+
+- **Partie 3 / niveau 1** : fonctionnement de la fonction `vue()` (`src/helpers.php`)
+- **Essai seul avant le prompt (durée, résultat)** : (10 min) documentation sur les trois fonctions extract(), ob_start() et ob_get_clean()
+- **Prompt envoyé** : explique simplement la fonction vue ici et pourquoi utiliser ces fonctions dedans (leur roles) et c'est quoi EXTR_SKIP ? Donnes un scenario d'exemple si possible.
+- **Réponse retenue (résumé)** : `vue()` assemble le gabarit (contenu propre à une page) et `layout.php` (cadre commun à toutes les pages).
+  - `extract($donnees, EXTR_SKIP)` transforme chaque clé du tableau en variable : `['recherche' => 'VP-001']` donne `$recherche`. `EXTR_SKIP` empêche d'écraser une variable qui existe déjà (`$gabarit`, `$donnees`, `$titre`).
+  - `ob_start()` garde l'affichage en mémoire au lieu de l'envoyer au navigateur.
+  - `ob_get_clean()` renvoie le texte gardé en mémoire et arrête la capture. Le résultat est mis dans `$contenu`, que `layout.php` affiche au bon endroit. Sans cette capture, le contenu serait envoyé avant le `<head>` et le menu.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test par l'IA avec de petits gabarits de test : le contenu s'affiche bien à l'intérieur du layout, et une clé `titre` dans les données n'écrase pas `$titre`. À refaire avec les vrais gabarits, car `layout.php` est encore vide.
+- **Apprentissage (une phrase, avec vos mots)** : role de extract(), les deux autres fonctions pas encore tres clair, a revoir.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
