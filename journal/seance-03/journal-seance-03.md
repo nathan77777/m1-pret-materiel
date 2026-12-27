@@ -234,60 +234,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Le point d'entree unique de l'application c'est `public/` vers `index.php`. Le probleme de la seance 2 qu'il resout c'est tout d'abord la securite car dans la seance 2 on n'a pas de point d'entree, ce qui pourrait causer la fuite de donnes sensibles (comme le fichier db); il y aussi le probleme de repetition de code a chaque fichiers.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> `public/` est le dossier expose par le serveur grace a la commande `-t public` lors du lancement du serveur
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> `$_SERVER['REQUEST_URI']` contient l'url complet de la requete. On isole le chemin en utilisant `parse_url`.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> erreur 404 signifie que l'url dans la requete n'est pas connue ou que la page est introuvable. Une erreur 405 par contre singifie que la methode exige (GET ou POST) n'est pas conforme a la methode attendue par le serveur.
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> `ob_start()` demande a PHP de conserver le code en memoire et `ob_get_clean()` dit que le code est maintenant complet et peut etre envoye vers le navigateur.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> 1- actions.php peut contenir rapidemnet beaucoup de logique au fil des nouvelles implementations. 2- On a besoin de refaire les memes requetes pour chaque logique avec les memes sens.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : l'utilite de la restriction.
+- **Une notion encore floue** : la mise en tampon dans `vue()` : ce que devient exactement le contenu entre `ob_start()` et `ob_get_clean()`.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `$contenu = ob_get_clean();` (`src/helpers.php`, ligne 41)
+- **Part du travail assistée par l'IA** (estimation en %) : 50%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 4** :
+  1. toute la logique metier dans actions.php 
+  2. les requetes SQL repetitives
+  3. la recherche par reference de la seance 2 n'est pas encore migree dans `action_liste()`
+- **Question à poser en début de séance 4** : comment refactoriser action.php a ce qu'il ne devient trop lourd ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☒ | ☐ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☒ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☒ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-03/` du dépôt public
+- [x] Captures dans `journal/seance-03/captures/`
 - [ ] Sources placées dans `seance-03/`, commits poussés
 - [ ] Tag `seance-03` créé et poussé
