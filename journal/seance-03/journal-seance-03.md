@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | 12h06 |
+| **Dernier commit** | 14h25 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -52,8 +52,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | | | page nouveau pret (`GET` et `POST /prets/nouveau`) : affichage dans `action_formulaire()`, validation et enregistrement dans `action_enregistrer()`, puis test | | le routeur separe GET et POST, donc le test de `REQUEST_METHOD` est supprime ; `rediriger()` apres un pret valide |
 | | | suppression de l'ancien code dans les templates : connexion, SQL, `include` du header et du footer, copies de `classe_etat()` | | |
 | | | ajustement de `init.php` : inclusion de `config.php` et `db.php`, chemins relatifs | | a lancer depuis `seance-03/` |
-| | 4 | | | |
-| | 5 | | | |
+| 15mn | 4 | test des routes sur navigateur et Postman | | |
+| 15mn | 5 | deplacement de fichiers et observation du comportement du serveur | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -75,7 +75,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Seul ce que le navigateur doit demander directement (index.php, CSS, images) va dans public/. Tout le reste (configuration, mots de passe, base, code) reste en dehors, et PHP y accède par le chemin du disque.
 
 ---
 
@@ -90,17 +90,17 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | `GET /equipements/abc` | 404: page introuvable | Oui (car le pattern dans le routes exige un id numerique) |
 | `POST /equipements` | 405: method not allowed | Oui (car POST pour equipements n'est pas enregistre dans le routes) |
 | `GET /prets/3/retour` | 405: method not allowed | Oui (pas enregistre dans routes) |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | 409 (conflict): page avec message "ce pret est deja rendu." | Oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | 409 (conflict): page avec message "ce pret est deja rendu." | Oui |
+| `GET /index.php` | 404: page introuvable | Oui (car la redirection vers les pages sont maintenant geres par routes et '/index.php' n'y est pas present) |
 
 ---
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :  addresse = http://localhost:8000/pret.sqlite, code 200 -> telechargement automatique du fichier pret.sqlite par le navigateur.
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : `/src/db.php` => code 404, `/templates/layout.php` => code 404, `/data/pret.sqlite` avec la base remise dans `data/` => code 404
+- **Explication du risque** : mettre le fichier sql dans le meme repertoire que le point d'entre peut exposer ce dernier, ce qui peut causer le risquer de vol.
+- **Règle d'architecture retenue** : Seul ce que le navigateur doit demander directement (index.php, CSS, images) va dans public/. Tout le reste (configuration, mots de passe, base, code) reste en dehors, et PHP y accède par le chemin du disque. 
 
 ---
 
