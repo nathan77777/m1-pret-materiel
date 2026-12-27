@@ -1,6 +1,6 @@
 <?php
 
-function action_accueil()
+function action_accueil(): void
 {
     $pdo = connecter();
     $nbParEtat = $pdo->query('SELECT etat, COUNT(*) FROM equipements GROUP BY etat')->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -12,7 +12,9 @@ function action_accueil()
 
 function action_liste(): void
 {
-    echo "Action liste";
+    $pdo = connecter();
+    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+    vue('liste', ["equipements" => $equipements], 'Équipements');
 }
 
 // $id vient du (\d+) de la route, deja converti en entier par repartir()
