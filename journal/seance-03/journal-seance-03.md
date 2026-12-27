@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | 11h13 |
+| **Dernier commit** | 12h06 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -46,6 +46,12 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 1h | 3 | deplacement de `erreur()` de `router.php` vers `helpers.php` | `Cannot redeclare function erreur()` : la fonction etait restee dans les deux fichiers | suppression de la copie dans `router.php` (correction par l'IA) |
 | | | deplacement de `e()` de `db.php` vers `helpers.php` | `Cannot redeclare function e()` : meme probleme, trouve pendant les tests | suppression de la copie dans `db.php` (correction par l'IA) |
 | | | ajout de `url()`, `vue()` et `rediriger()` dans `helpers.php` | comment ecrire `url()` et `vue()` ? le role de `extract`, `ob_start` et `ob_get_clean` n'est pas encore clair | `url()` et `vue()` ecrites par l'IA, `rediriger()` verifiee et completee par l'IA, puis demande d'explication de `vue()` (voir echange n° 7) |
+| 2h | 3 | page accueil (`GET /`) : requete SQL dans `action_accueil()`, HTML dans `accueil.php`, header et footer reunis dans `layout.php`, puis test | page affichee en texte brut, puis CSS non charge | `text/html` au lieu de `text/plain` dans `index.php`, `url()` pour le lien du CSS et deplacement de `css/` dans `public/` (aide de l'IA, voir section 6 pour le CSS) |
+| | | page liste (`GET /equipements`) : SQL dans `action_liste()`, HTML seul dans `liste.php`, puis test | recherche par reference pas encore migree | formulaire de recherche mis en commentaire, a reprendre |
+| | | page detail (`GET /equipements/3`) : SQL dans `action_detail()`, HTML seul dans `detail.php`, puis test | | `erreur(404, ...)` si l'equipement n'existe pas |
+| | | page nouveau pret (`GET` et `POST /prets/nouveau`) : affichage dans `action_formulaire()`, validation et enregistrement dans `action_enregistrer()`, puis test | | le routeur separe GET et POST, donc le test de `REQUEST_METHOD` est supprime ; `rediriger()` apres un pret valide |
+| | | suppression de l'ancien code dans les templates : connexion, SQL, `include` du header et du footer, copies de `classe_etat()` | | |
+| | | ajustement de `init.php` : inclusion de `config.php` et `db.php`, chemins relatifs | | a lancer depuis `seance-03/` |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |

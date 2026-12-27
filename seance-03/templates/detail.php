@@ -26,6 +26,10 @@
             <?= e($pret['emprunteur']) ?> . <?= e($pret['date_sortie']) ?> -> <?= e($pret['date_retour_prevue']) ?>
             <?php if ($pret['date_retour_effective'] !== null): ?>
               (rendu le <?= e($pret['date_retour_effective']) ?>)
+            <?php else: ?>
+              <form action="<?= e(url('/prets/' . (int) $pret['id'] . '/retour')) ?>" method="post" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-outline-primary">Enregistrer le retour</button>
+              </form>
             <?php endif; ?>
           </li>
         <?php endforeach; ?>

@@ -1,10 +1,5 @@
 <main class="container my-4">
         <h2>Équipements</h2>
-        <!-- <form action="liste.php" method="get" class="d-flex gap-2 my-3">
-          <label for="q" class="visually-hidden">Référence</label>
-          <input type="search" id="q" name="q" class="form-control" placeholder="Référence (ex : VP-001)" value="<?= e($recherche) ?>">
-          <button type="submit" class="btn btn-primary">Rechercher</button>
-        </form> -->
         <?php if ($equipements === []): ?>
           <p>Aucun équipement trouvé.</p>
         <?php endif; ?>

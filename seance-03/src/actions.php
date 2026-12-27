@@ -8,8 +8,6 @@ function action_accueil(): void
     vue('accueil', ["pageActive" => "accueil", "nbParEtat" => $nbParEtat], 'Équipements');
 }
 
-// Actions provisoires : elles seront reliees a la base et aux templates en partie 3
-
 function action_liste(): void
 {
     $pdo = connecter();
@@ -39,7 +37,7 @@ function action_detail(int $id): void
 function action_formulaire(): void
 {
     $pdo = connecter();
-    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+    $equipements = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference")->fetchAll();
     vue('formulaire', ["pageActive" => "formulaire", "erreurs" => [], "equipements" => $equipements], 'Nouveau prêt');
 }
 
@@ -126,13 +124,43 @@ function action_enregistrer(): void
         $erreurs[] = "Cet équipement n'est plus disponible.";
     }
 
-    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
-    vue('formulaire', ["erreurs" => $erreurs, "equipements" => $equipements], 'Nouveau prêt');
+    $equipements = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference")->fetchAll();
+    vue('formulaire', ["pageActive" => "formulaire", "erreurs" => $erreurs, "equipements" => $equipements], 'Nouveau prêt');
 
 }
 
-// $id vient aussi de l'URL : /prets/3/retour donne 3
+
 function action_retour(int $id): void
 {
-    echo "Action retour, pret $id";
+    $pdo = connecter();
+    $stmt = $pdo->prepare('SELECT * FROM prets WHERE id = ?');
+    $stmt->execute([$id]);
+    $pret = $stmt->fetch(); // false si aucun prêt trouvé
+    if (!$pret) {
+        erreur(404, 'Prêt introuvable.');
+    }
+
+    // les deux UPDATE vont ensemble : soit les deux passent, soit aucun
+    $pdo->beginTransaction();
+    try {
+        // IS NULL : on n'enregistre le retour que si le prêt n'est pas déjà rendu
+        $stmt = $pdo->prepare('UPDATE prets SET date_retour_effective = ? WHERE id = ? AND date_retour_effective IS NULL');
+        $stmt->execute([date('Y-m-d'), $id]);
+        $rendu = $stmt->rowCount() === 1;
+
+        if ($rendu) {
+            $stmt = $pdo->prepare("UPDATE equipements SET etat = 'Disponible' WHERE id = ? AND etat = 'Prêté'");
+            $stmt->execute([$pret['equipement_id']]);
+        }
+        $pdo->commit();
+    } catch (Throwable $ex) {
+        $pdo->rollBack();
+        throw $ex;
+    }
+
+    if (!$rendu) {
+        // 409 : la demande est correcte, mais elle contredit l'état actuel du prêt
+        erreur(409, 'Ce prêt est déjà rendu.');
+    }
+    rediriger('/equipements/' . $pret['equipement_id']);
 }

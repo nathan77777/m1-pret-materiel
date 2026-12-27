@@ -55,8 +55,8 @@ function rediriger(string $chemin): never
 function erreur(int $code, string $message): never
 {
     http_response_code($code);
-    echo $message;
-    // affichage de la page d'erreur
+    // affichage de la page d'erreur dans le layout, sans lien actif dans le menu
+    vue('erreur', ['pageActive' => '', 'code' => $code, 'message' => $message], "Erreur $code");
     exit;
 }
 
