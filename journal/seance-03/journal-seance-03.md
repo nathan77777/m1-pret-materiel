@@ -289,5 +289,5 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Numéro ETU renseigné en tête de journal
 - [x] Journal placé dans `journal/seance-03/` du dépôt public
 - [x] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
+- [x] Sources placées dans `seance-03/`, commits poussés
 - [ ] Tag `seance-03` créé et poussé
