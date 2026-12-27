@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | 14h25 |
+| **Dernier commit** | 14h44 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -54,7 +54,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | | | ajustement de `init.php` : inclusion de `config.php` et `db.php`, chemins relatifs | | a lancer depuis `seance-03/` |
 | 15mn | 4 | test des routes sur navigateur et Postman | | |
 | 15mn | 5 | deplacement de fichiers et observation du comportement du serveur | | |
-| | 6 | | | |
+| | 6 | routes a parametres nommes : `/equipements/{id}` remplace `#^/equipements/(\d+)$#` dans `routes.php` | comment faire comprendre au routeur que `{id}` correspond a `(\d+)` ? (idee de depart : une version etendue de `preg_match()`) | `construire_motif()` traduit la route en motif, et `preg_match()` fait la comparaison comme avant (aide de l'IA, voir echange n° 8) |
+| | | ajout de `extraire_parametres()` et adaptation de `repartir()` dans `router.php`, puis test des routes | `preg_match()` renvoie chaque parametre sous deux cles (`'id'` et `1`) | `array_filter()` garde seulement les cles textuelles, puis `$action(...$parametres)` appelle `action_detail(id: 3)` |
 
 ### Questions posées par le TP
 
@@ -189,6 +190,20 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** : test par l'IA avec de petits gabarits de test : le contenu s'affiche bien à l'intérieur du layout, et une clé `titre` dans les données n'écrase pas `$titre`. À refaire avec les vrais gabarits, car `layout.php` est encore vide.
 - **Apprentissage (une phrase, avec vos mots)** : ob_start() dit à PHP : au lieu d'envoyer l'affichage du gabarit, garde-le en mémoire, jusqu'à ce que ob_get_clean() me le rende pour le placer dans le layout.
+
+### Échange n° 8
+
+- **Partie 6** : routes à paramètres nommés (`src/routes.php` et `src/router.php`)
+- **Essai seul avant le prompt (durée à compléter)** : idée d'une version étendue de `preg_match()`, qui saurait que `/{id}` dans une route équivaut à `/(\d+)`.
+- **Prompt envoyé** : J'aimerais implementer la logique de Routes à paramètres nommés (Écrire les routes sous la forme /equipements/{id} et construire le motif régulier automatiquement dans le routeur), aides-moi a brouilloner. L'approche que je suggere serait d'ajouter une fonction similaire a preg_match() ici mais plus flexible: cette fonction saurait comment comparer qu'une variable '/{id}' est la meme que le '/(\d+)' dans routes.php actuel
+- **Réponse retenue (résumé)** : pas besoin de réécrire `preg_match()`, il suffit de traduire la route en motif avant la comparaison.
+  - `construire_motif()` remplace `{id}` par le groupe nommé `(?<id>\d+)` et ajoute `#^` et `$#` autour : `/equipements/{id}` devient `#^/equipements/(?<id>\d+)$#`.
+  - `extraire_parametres()` compare le chemin au motif. Elle renvoie `null` s'il ne correspond pas, sinon les paramètres convertis en entiers (`['id' => 3]`, ou `[]` si la route n'en a pas).
+  - `repartir()` teste `=== null` et non `!$parametres`, car un tableau vide est considéré comme faux : les routes sans paramètre donneraient une 404.
+  - Le nom dans la route doit être le même que celui du paramètre de l'action (`{id}` et `$id`), sinon PHP lève une erreur.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : reformulation du code à l'IA, qui a corrigé deux points : c'est `repartir()` et non `extraire_parametres()` qui connaît l'action. Puis test de `GET equipements/3` et `POST equipements/3/retour` dans le navigateur
+- **Apprentissage (une phrase, avec vos mots)** : `construire_motif()` remplace `{id}` par `(?<id>\d+)`, un pattern que `preg_match` sait comparer avec `35` par exemple, et on ne garde que la partie nom => valeur pour invoquer l'action.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

@@ -1,12 +1,33 @@
 <?php
 
+// cette fonction va permettre de remplacer la partie '/equipements/{id}'  →  '#^/equipements/(?<id>\d+)$#'
+function construire_motif(string $route): string
+{
+    $motif = preg_replace('#\{(\w+)\}#', '(?<$1>\d+)', $route);
+    return '#^' . $motif . '$#';
+}
+
+
+// Renvoie null si le chemin ne correspond pas, sinon les paramètres : ['id' => 12]
+function extraire_parametres(string $route, string $chemin): ?array
+{
+    if (preg_match(construire_motif($route), $chemin, $trouve) !== 1) {
+        return null;
+    }
+    // preg_match renvoie [0 => '/equipements/12', 'id' => '12', 1 => '12'] :
+    // on ne garde que les clés textuelles
+    $parametres = array_filter($trouve, 'is_string', ARRAY_FILTER_USE_KEY);
+    return array_map('intval', $parametres);
+}
+
+
 function repartir(string $methode, string $chemin, array $routes): void
 {
     $chemin_connu = false;
 
-    foreach ($routes as [$methode_route, $motif, $action]) {
-        // preg_match: verifie si le patter du route en regex correspond avec le chemin fourni
-        if (preg_match($motif, $chemin, $trouve) !== 1) {
+    foreach ($routes as [$methode_route, $route, $action]) {
+        $parametres = extraire_parametres($route, $chemin);
+        if ($parametres === null) {
             continue;
         }
         $chemin_connu = true;
@@ -15,10 +36,7 @@ function repartir(string $methode, string $chemin, array $routes): void
             continue;
         }
 
-        array_shift($trouve);
-        // array_map applique une fonction à chaque élément du tableau. 
-        // Ici, il faut convertir les textes capturés en entiers
-        $action(...array_map('intval', $trouve));
+        $action(...$parametres);
         return;
     }
 
