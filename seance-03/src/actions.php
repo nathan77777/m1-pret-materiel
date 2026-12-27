@@ -20,7 +20,20 @@ function action_liste(): void
 // $id vient du (\d+) de la route, deja converti en entier par repartir()
 function action_detail(int $id): void
 {
-    echo "Action detail, equipement $id";
+    $pdo = connecter();
+    $stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
+    $stmt->execute([$id]);
+    $equipement = $stmt->fetch(); // false si aucun équipement trouvé
+    $prets = [];
+    if ($equipement) {
+        $stmt = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC, id DESC');
+        $stmt->execute([$id]);
+        $prets = $stmt->fetchAll();
+    } else {
+        // fonction qui renvoie le code 404
+        erreur(404, 'Aucun Equipement ne correspond a cet id.');
+    }
+    vue('detail', ["equipement" => $equipement, "prets" => $prets], 'Détail');
 }
 
 function action_formulaire(): void

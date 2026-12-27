@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | 10h54 |
+| **Dernier commit** | 11h05 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
