@@ -1,8 +1,3 @@
-<?php
-$chemin = chemin_courant();
-?>
-
-
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -18,10 +13,28 @@ $chemin = chemin_courant();
     <header>
         <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
             <div class="container">
-               <p>Ceci est un header</p>
+                <a class="navbar-brand" href="/">Prêt de matériel</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                    aria-controls="menu" aria-expanded="false" aria-label="Afficher la navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a
+                                class="nav-link<?= $pageActive === 'accueil' ? ' active" aria-current="page' : '' ?>"
+                                href="/">Accueil</a></li>
+                        <li class="nav-item"><a
+                                class="nav-link<?= $pageActive === 'liste' ? ' active" aria-current="page' : '' ?>"
+                                href="/equipements">Équipements</a></li>
+                        <li class="nav-item"><a
+                                class="nav-link<?= $pageActive === 'formulaire' ? ' active" aria-current="page' : '' ?>"
+                                href="/prets/nouveau">Nouveau prêt</a></li>
+                    </ul>
+                </div>
             </div>
         </nav>
     </header>
+
     <?= $contenu ?>
 
     <footer class="container text-center text-body-tertiary border-top py-3">

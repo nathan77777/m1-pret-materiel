@@ -11,7 +11,7 @@
           <span class="badge <?= classe_etat($equipement['etat']) ?>"><?= e($equipement['etat']) ?></span>
         </h1>
         <?php if ($equipement['etat'] === 'Disponible'): ?>
-          <a href="formulaire.php?idEquipement=<?= (int) $equipement['id'] ?>" class="btn btn-primary">Emprunter</a>
+          <a href="/prets/nouveau" class="btn btn-primary">Emprunter</a>
         <?php endif; ?>
       </div>
     </div>

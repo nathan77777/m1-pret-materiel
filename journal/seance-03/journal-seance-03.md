@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | 11h05 |
+| **Dernier commit** | 11h13 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -196,6 +196,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 |---|---|---|---|
 | `Uncaught Error: Failed opening required '...\seance-03/inc/db.php' (include_path='.;C:\php\pear')` (`init.php`, ligne 2) | `db.php` est passe de `inc/` a `src/`, mais `init.php` garde l'ancien chemin | `require_once __DIR__ . '/src/db.php';` | chercher les anciens chemins dans tout le projet apres un deplacement de fichier |
 | `Uncaught Error: Call to undefined function repartir() in D:\ITUniversity\M1\m1-pret-materiel\seance-03\public\index.php:14` (`public/index.php`, ligne 14) | `include('../src')` vise un dossier : PHP n'inclut que des fichiers, donc `router.php`, qui definit `repartir()`, n'etait jamais charge | un `require_once __DIR__ . '/../src/...'` par fichier (`db.php`, `helpers.php`, `router.php`, `actions.php`) | inclure chaque fichier par son nom, et utiliser `require_once` plutot que `include` : le script s'arrete tout de suite sur le fichier manquant au lieu d'un simple avertissement |
+| `Not allowed to load local resource: file:///D:/ITUniversity/M1/m1-pret-materiel/seance-03/css/style.css` (console du navigateur, cause dans `templates/layout.php`, ligne 9) | le `href` du CSS utilisait `RACINE`, qui est un chemin du disque : le navigateur refuse de lire un fichier local depuis une page web. De plus, le dossier `css/` etait hors de `public/`, donc non expose par le serveur (404) | `href="<?= e(url('/css/style.css')) ?>"` et deplacement de `css/` dans `public/` (aide de l'IA) | `RACINE` pour les fichiers lus par PHP (`require`, base), `url()` pour les adresses lues par le navigateur (`href`, `src`, `action`) ; mettre les fichiers CSS dans `public/` |
 
 ---
 
