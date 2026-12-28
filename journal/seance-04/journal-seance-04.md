@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` | |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | 9h05 |
+| **Dernier commit** | 9h31 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -61,6 +61,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
 > Réponse :
+> - Inclure `autoload.php` (`require`) enregistre seulement la fonction du chargeur. PHP l'appelle ensuite, au moment où une classe pas encore chargée est utilisée, par exemple à la ligne `Equipement::tous()`. Il faut donc inclure `autoload.php` avant cette ligne.
+> - Si le nom du fichier ne correspond pas au nom de la classe, le chargeur ne trouve pas le fichier (`is_file()` renvoie `false`) : il n'exécute pas le `require`, et la classe n'est pas trouvée (`Class "..." not found`).
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
