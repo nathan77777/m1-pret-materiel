@@ -25,7 +25,7 @@ class Controller
         require RACINE . '/app/Views/layout.php';
     }
 
-    public function url(string $chemin = '/', array $parametres = []): string
+    private static function url(string $chemin = '/', array $parametres = []): string
     {
         $adresse = '/' . ltrim($chemin, '/');
         // http_build_query encode les valeurs (espaces, accents, &...)
@@ -36,15 +36,15 @@ class Controller
     public function rediriger(string $chemin): never
     {
         // 303 : apres un POST, le navigateur doit charger la nouvelle adresse en GET
-        header('Location: ' . url($chemin), true, 303);
+        header('Location: ' . self::url($chemin), true, 303);
         exit;
     }
 
-    public static function erreur(int $code, string $message): never
+    public function erreur(int $code, string $message): never
     {
         http_response_code($code);
         // affichage de la page d'erreur dans le layout, sans lien actif dans le menu
-        vue('erreur', ['pageActive' => '', 'code' => $code, 'message' => $message], "Erreur $code");
+        $this->vue('erreur', ['pageActive' => '', 'code' => $code, 'message' => $message], "Erreur $code");
         exit;
     }
 

@@ -50,9 +50,10 @@ class Router
             return;
         }
 
+        $controller = new Controller($requete);
         if ($chemin_connu) {
-            Controller::erreur(405, 'Méthode non autorisée pour cette adresse.');
+            $controller->erreur(405, 'Méthode non autorisée pour cette adresse.');
         }
-        Controller::erreur(404, 'Page introuvable.');
+        $controller->erreur(404, 'Page introuvable.');
     }
 }

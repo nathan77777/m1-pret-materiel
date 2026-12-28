@@ -46,6 +46,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 9h28 | | test du chargeur avec `php essai.php` : `Equipement::tous()` affiche les 4 equipements | `Class "App\Core\Database" not found` : `autoload.php` n'etait pas inclus dans `essai.php` | inclusion de `config.php` et `autoload.php` (aide de l'IA, voir section 6) |
 | 10h23 | 3 | implementation de Request | | |
 | 10h55 | | implementation de Controller et Router | | |
+| 11h22 | | implementation AccueilController | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
