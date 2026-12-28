@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` | |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 8h22 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -37,7 +37,9 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 8h13 | 1 | mise en place de l'arborescence de `seance-04/` (`app/Controllers`, `app/Core`, `app/Models`, `config`, `tests`), puis commit | | |
+| 8h24 | | creation de la classe `Database` : connexion PDO unique dans `connexion()` | | propriete statique `$pdo`, creee au premier appel puis reutilisee |
+| 8h51 | | creation du modele `Equipement` : `trouver()`, `tous()`, `disponibles()`, `estDisponible()`, `decompte()` | `tous('VP')` : `near "%": syntax error` ; `decompte()` renvoie un format different de celui attendu par la vue `accueil.php` | `%` places dans la valeur passee a `execute()` ; `fetchAll(PDO::FETCH_KEY_PAIR)` (aide de l'IA, echange n° 1) |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -49,6 +51,9 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
 > Réponse :
+> - `static` signifie que la méthode n'est pas reliée à une instance de la classe : elle peut être appelée directement, sans créer d'objet de cette classe (`Equipement::trouver(1)`).
+> - La connexion est conservée dans une propriété statique pour ne pas la recréer à chaque appel : `connexion()` vérifie si elle existe déjà et si oui, la réutilise. Elle est conservée jusqu'à la fin de la requête HTTP.
+> - `self::` sert pour les méthodes et propriétés statiques, `$this->` pour celles qui ont besoin qu'une instance soit créée.
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
@@ -94,13 +99,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
+- **Partie 1 / niveau 1** : méthodes `tous()` et `decompte()` du modèle (`app/Models/Equipement.php`)
+- **Essai seul avant le prompt (durée à compléter)** : première version des cinq méthodes, avec `LIKE %?%` dans `tous()` et un simple `fetchAll()` dans `decompte()`.
+- **Prompt envoyé** : Tu pourrais me donner des instructions sur les methodes suivantes et sur d'eventuelles erreurs ?
 - **Réponse retenue (résumé)** :
+  - `tous()` : `tous('VP')` donne `SQLSTATE[HY000]: General error: 1 near "%": syntax error`. Un `?` remplace une valeur entière, donc les `%` vont dans la valeur : `LIKE ?` et `execute(['%' . $reference . '%'])`. Il faut aussi une valeur par défaut (`$reference = ''`) et le test `!== ''`, car `"0"` vaut `false` en PHP.
+  - `decompte()` : pas de message d'erreur, mais un mauvais format. La vue `accueil.php` attend `['Disponible' => 2, ...]` et non une liste de lignes, d'où `PDO::FETCH_KEY_PAIR`.
+  - `estDisponible()` : version raccourcie, avec `self::trouver($id)`.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test par l'IA sur une base en mémoire, avant et après correction : `tous('VP')` renvoie seulement `VP-001`, `tous()` renvoie les 4 équipements, `decompte()` renvoie `Disponible => 2, En panne => 1, Prêté => 1`.
+- **Apprentissage (une phrase, avec vos mots)** : methode de concatenation de variable de recherche, FETCH_KEY_PAIR permet de retourner un map du resultat avec le nom de colonne comme cle
 
 ### Échange n° 2
 
