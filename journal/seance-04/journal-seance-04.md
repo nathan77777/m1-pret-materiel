@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` | |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | 8h22 |
+| **Dernier commit** | 9h05 |
 | **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
@@ -40,7 +40,10 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 8h13 | 1 | mise en place de l'arborescence de `seance-04/` (`app/Controllers`, `app/Core`, `app/Models`, `config`, `tests`), puis commit | | |
 | 8h24 | | creation de la classe `Database` : connexion PDO unique dans `connexion()` | | propriete statique `$pdo`, creee au premier appel puis reutilisee |
 | 8h51 | | creation du modele `Equipement` : `trouver()`, `tous()`, `disponibles()`, `estDisponible()`, `decompte()` | `tous('VP')` : `near "%": syntax error` ; `decompte()` renvoie un format different de celui attendu par la vue `accueil.php` | `%` places dans la valeur passee a `execute()` ; `fetchAll(PDO::FETCH_KEY_PAIR)` (aide de l'IA, echange n° 1) |
-| | 2 | | | |
+| 9h16 | 2 | deplacement de la configuration de `src/config.php` vers `config/config.php` (`RACINE`, `DB_FILE`) | | |
+| 9h18 | | completion du point d'entree `public/index.php` : `$routeur->repartir(new Request())` | `Class "App\Core\Router" not found` au test | normal a ce stade : `Router.php` et `Request.php` sont encore vides |
+| 9h21 | | completion du chargeur automatique `app/autoload.php` | aucune classe trouvee : chemins de dossiers (`app/Models/`) utilises a la place de l'espace de noms | prefixe `'App\\'` et remplacement de `\` par `/` (aide de l'IA, echange n° 2) |
+| 9h28 | | test du chargeur avec `php essai.php` : `Equipement::tous()` affiche les 4 equipements | `Class "App\Core\Database" not found` : `autoload.php` n'etait pas inclus dans `essai.php` | inclusion de `config.php` et `autoload.php` (aide de l'IA, voir section 6) |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -112,13 +115,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
+- **Partie 2 / niveau 1** : chargeur automatique (`app/autoload.php`) et point d'entrée (`public/index.php`)
+- **Essai seul avant le prompt (10min, résultat faux pour `autoload.php`, correct pour `index.php`)** : `$prefixe = 'app/Models/\\';` et `str_replace('\\', 'app/Models/', ...)` dans `autoload.php`, `$routeur->repartir(new Request());` dans `index.php`.
+- **Prompt envoyé** : relis le code suivant et dis-moi si mes changements sont correctes. (avec la contrainte du sujet et les lignes à compléter dans `autoload.php` et `index.php`)
 - **Réponse retenue (résumé)** :
+  - Le préfixe est `'App\\'` : `$classe` contient le nom complet de la classe (`App\Models\Pret`), et non un chemin de dossier. Avec `App\`, le chargeur trouve aussi les classes de `App\Core` et `App\Controllers`.
+  - `str_replace('\\', '/', ...)` remplace chaque `\` par un `/` : `App\Models\Pret` devient `Models/Pret`, puis `app/Models/Pret.php` avec `__DIR__` et `.php`.
+  - `new Request()` est correct. L'erreur `Class "App\Core\Router" not found` reste normale tant que `Router.php` est vide.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : test par l'IA avec `class_exists()`. Avant correction, aucune classe n'est trouvée. Après correction, `App\Core\Database` et `App\Models\Equipement` sont chargées, et une classe inconnue renvoie `false` sans erreur.
+- **Apprentissage (une phrase, avec vos mots)** : comment gerer la normalisation des noms des modeles.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -130,7 +136,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `PHP Fatal error: Uncaught Error: Class "App\Core\Database" not found in D:\ITUniversity\M1\m1-pret-materiel\seance-04\app\Models\Equipement.php:19` (appel depuis `essai.php`, ligne 7) | `essai.php` chargeait seulement `Equipement.php`, sans `autoload.php`. Or `Equipement::tous()` utilise `Database`, et `use` ne charge pas le fichier : il crée seulement un raccourci vers le nom de la classe. | inclure `config/config.php` (pour `DB_FILE`) et `app/autoload.php` dans `essai.php`, à la place du `require_once` de `Equipement.php` (aide de l'IA) | inclure `config.php` et `autoload.php` au début de chaque script lancé directement (`essai.php`, `init.php`, `tests/modeles.php`) |
 
 ---
 
