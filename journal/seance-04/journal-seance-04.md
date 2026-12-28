@@ -44,7 +44,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 9h18 | | completion du point d'entree `public/index.php` : `$routeur->repartir(new Request())` | `Class "App\Core\Router" not found` au test | normal a ce stade : `Router.php` et `Request.php` sont encore vides |
 | 9h21 | | completion du chargeur automatique `app/autoload.php` | aucune classe trouvee : chemins de dossiers (`app/Models/`) utilises a la place de l'espace de noms | prefixe `'App\\'` et remplacement de `\` par `/` (aide de l'IA, echange n° 2) |
 | 9h28 | | test du chargeur avec `php essai.php` : `Equipement::tous()` affiche les 4 equipements | `Class "App\Core\Database" not found` : `autoload.php` n'etait pas inclus dans `essai.php` | inclusion de `config.php` et `autoload.php` (aide de l'IA, voir section 6) |
-| | 3 | | | |
+| 10h23 | 3 | implementation de Request | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
