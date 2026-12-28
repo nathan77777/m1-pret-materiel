@@ -25,18 +25,11 @@ class Controller
         require RACINE . '/app/Views/layout.php';
     }
 
-    private static function url(string $chemin = '/', array $parametres = []): string
-    {
-        $adresse = '/' . ltrim($chemin, '/');
-        // http_build_query encode les valeurs (espaces, accents, &...)
-        return $parametres === [] ? $adresse : $adresse . '?' . http_build_query($parametres);
-    }
-
     // never : la fonction ne rend jamais la main, elle se termine toujours par exit
     public function rediriger(string $chemin): never
     {
         // 303 : apres un POST, le navigateur doit charger la nouvelle adresse en GET
-        header('Location: ' . self::url($chemin), true, 303);
+        header('Location: ' . url($chemin), true, 303);
         exit;
     }
 

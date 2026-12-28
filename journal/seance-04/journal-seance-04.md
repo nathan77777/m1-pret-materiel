@@ -47,6 +47,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 10h23 | 3 | implementation de Request | | |
 | 10h55 | | implementation de Controller et Router | | |
 | 11h22 | | implementation AccueilController | | |
+| 11h55 | | implementation EquipementController | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |

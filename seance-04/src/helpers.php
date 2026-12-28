@@ -6,16 +6,7 @@ function e(?string $texte): string
 }
 
 // classe Bootstrap de la pastille selon l'etat d'un equipement
-function classe_etat(string $etat): string
-{
-    // match c'est l'equivalent de switch case
-    return match ($etat) {
-        'Disponible' => 'text-bg-success',
-        'Prêté' => 'text-bg-warning',
-        'En panne' => 'text-bg-danger',
-        default => 'text-bg-secondary',
-    };
-}
+
 
 // construit une adresse de l'application : url('/equipements', ['q' => 'VP-001']) donne /equipements?q=VP-001
 // dans le HTML, on l'echappe avec e() : e(url('/equipements'))

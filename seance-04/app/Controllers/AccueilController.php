@@ -11,6 +11,6 @@ class AccueilController extends Controller
     public function accueil(): void
     {
         $nbParEtat = Equipement::decompte();
-        $this->vue('accueil', ["nbParEtat" => $nbParEtat], "Pret Materiel");
+        $this->vue('accueil', ["pageActive" => "accueil", "nbParEtat" => $nbParEtat], "Pret Materiel");
     }
 }
