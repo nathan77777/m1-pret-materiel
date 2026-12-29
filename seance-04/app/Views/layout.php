@@ -29,6 +29,9 @@
                         <li class="nav-item"><a
                                 class="nav-link<?= $pageActive === 'formulaire' ? ' active" aria-current="page' : '' ?>"
                                 href="/prets/nouveau">Nouveau prêt</a></li>
+                        <li class="nav-item"><a
+                                class="nav-link<?= $pageActive === 'retards' ? ' active" aria-current="page' : '' ?>"
+                                href="/prets/retards">Retards</a></li>
                     </ul>
                 </div>
             </div>

@@ -23,6 +23,23 @@ class Pret
         return $stmt->fetchAll();
     }
 
+    // Prêts non rendus dont la date de retour prévue est dépassée, du plus ancien au plus récent
+    // $date (AAAA-MM-JJ) sert aux tests ; par défaut, c'est la date du jour
+    public static function enRetard(?string $date = null): array
+    {
+        $date ??= date('Y-m-d');
+        $stmt = Database::connexion()->prepare(
+            'SELECT prets.*, equipements.reference, equipements.designation,
+                    CAST(julianday(:date) - julianday(prets.date_retour_prevue) AS INTEGER) AS jours_retard
+             FROM prets
+             JOIN equipements ON equipements.id = prets.equipement_id
+             WHERE prets.date_retour_effective IS NULL AND prets.date_retour_prevue < :date
+             ORDER BY prets.date_retour_prevue, prets.id'
+        );
+        $stmt->execute([':date' => $date]);
+        return $stmt->fetchAll();
+    }
+
     // retourne la liste des erreurs (tableau vide si tout est valide)
     public static function valider(array $pret): array
     {

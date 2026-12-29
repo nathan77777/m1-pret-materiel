@@ -50,7 +50,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 11h55 | | implementation EquipementController, PretController | | |
 | 7h40 | 4 | implementation script test | | |
 | 7h50 | 5 | experiences A et B | | |
-| | 6 | | | |
+| 8h10 | 6 | defi B. retards | | |
 
 ### Questions posées par le TP
 
@@ -153,10 +153,15 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : B. Prêts en retard
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+  1. Modèle : ajout de `Pret::enRetard()`, qui cherche les prêts non rendus dont la date de retour prévue est passée.
+  2. Contrôleur : ajout de `retards()` dans `PretController`.
+  3. Route : ajout de `/prets/retards`.
+  4. Vue : création de `retards.php` et ajout d'un lien « Retards » dans le menu.
+  5. Tests : ajout de 3 vérifications dans `tests/modeles.php`.
+- **Résultat** (captures dans `journal/seance-04/captures/`) : la page affiche les prêts en retard, avec le nombre de jours de retard et un bouton pour enregistrer le retour. Quand le matériel est rendu, le prêt disparaît de la liste. Les 23 vérifications réussissent.
+- **Limites constatées** : Il n'y a pas de recherche dans cette liste.
 
 ---
 

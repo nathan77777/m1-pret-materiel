@@ -37,6 +37,12 @@ class PretController extends Controller
         $this->afficherFormulaire($erreurs);
     }
 
+    public function retards(): void
+    {
+        $prets = Pret::enRetard();
+        $this->vue('retards', ["pageActive" => "retards", "prets" => $prets], 'Prêts en retard');
+    }
+
     public function retour(int $id): void
     {
         $pret = Pret::trouver($id);

@@ -74,6 +74,16 @@ try {
         'valider() refuse un prêt de 15 jours'
     );
 
+    // --- Pret : retards (le prêt de Hery est prévu jusqu'au 2026-12-20) ---
+    verifier(Pret::enRetard('2026-12-20') === [], "enRetard() ignore un prêt à rendre le jour même");
+    $retards = Pret::enRetard('2026-12-23');
+    verifier(
+        array_column($retards, 'emprunteur') === ['Hery'] && $retards[0]['jours_retard'] === 3,
+        'enRetard() renvoie seulement le prêt non rendu, avec 3 jours de retard'
+    );
+    Pret::rendre($retards[0]);
+    verifier(Pret::enRetard('2026-12-23') === [], "enRetard() ne renvoie plus un prêt rendu");
+
     // --- Pret : enregistrement ---
     verifier(Pret::enregistrer($pret) === true, 'enregistrer() accepte un équipement disponible');
     verifier(Equipement::trouver(1)['etat'] === 'Prêté', "après enregistrer(), l'équipement est « Prêté »");
