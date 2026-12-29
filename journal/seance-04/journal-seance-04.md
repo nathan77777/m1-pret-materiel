@@ -169,60 +169,61 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> modele: c'est celui qui parle avec la base, dedients les logiques metiers. vue: c'est celle qui affiche les contenus. le contoleur: celui qui guide vers ou rediriger une requete.
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> 1- on ne doit pas retouver des balises html dans les modeles;  2- on ne doit pas trouver d'appel direct a la base de donnees dans controller ni les vues. 
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> le chargeur automatique permet de faciliter l'inclusion d'une classe dans une autre en normalisant le nom de la classe par le nom du fichier.
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> pour ne pas a devoir implementer le reste de controleurs et vues pour tester le modele.
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> une methode static peut etre appellee par la classe, mais une methode d'instance doit imperativement creer une instance de la classe avant de l'appeler. ex: valider() est static et erreur() est une methode d'instance. 
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> 1: on ne peut pas tester les autres couches controleurs et vues. 2: manipulation directe de requete SQL, on pourrait peut etre utiliser un approche oriente objet.
+
 
 ---
 
 ## 9. Bilan
 
 - **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion encore floue** : l'ecriture d'un script de test
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 50%
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 5** :
+  1. le routeur (Router.php)
+  2. le chargeur automatique (autoload.php) a l'aide de Composer par exemple
+  3. Les tests (la fonction verifier()), que PHPUnit peut remplacer
+- **Question à poser en début de séance 5** : Comment tester les contrôleurs et les vues sans ouvrir le navigateur ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☒ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☒ |
+| Écrire un test automatisé simple | ☐ | ☒ | ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-04/` du dépôt public
+- [x] Captures dans `journal/seance-04/captures/`
+- [x] Sources placées dans `seance-04/`, commits poussés
 - [ ] Tag `seance-04` créé et poussé
