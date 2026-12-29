@@ -48,7 +48,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 10h55 | | implementation de Controller et Router | | |
 | 11h22 | | implementation AccueilController | | |
 | 11h55 | | implementation EquipementController, PretController | | |
-|  | 4 | | | |
+| 7h40 | 4 | implementation script test | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -74,6 +74,10 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
 > Réponse :
+> - Les contrôleurs : ils dépendent de la requête HTTP (`$_GET`, `$_POST`), et `rediriger()` et `erreur()` se terminent par `exit`, ce qui arrêterait le script de test.
+> - Les vues : elles produisent du HTML, il faut un navigateur pour vérifier l'affichage.
+> - Le routeur et les codes HTTP (200, 303, 404, 405) : il faut un serveur et de vraies requêtes.
+> - Le script teste seulement les modèles, car ils ne dépendent que de la base de données.
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 

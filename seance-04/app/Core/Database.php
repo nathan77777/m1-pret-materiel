@@ -18,4 +18,10 @@ class Database
 
         return self::$pdo;
     }
+
+    // utile aux tests : libère le fichier de la base avant de le supprimer
+    public static function fermer(): void
+    {
+        self::$pdo = null;
+    }
 }
