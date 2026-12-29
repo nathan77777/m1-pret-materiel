@@ -47,8 +47,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 10h23 | 3 | implementation de Request | | |
 | 10h55 | | implementation de Controller et Router | | |
 | 11h22 | | implementation AccueilController | | |
-| 11h55 | | implementation EquipementController | | |
-| | 4 | | | |
+| 11h55 | | implementation EquipementController, PretController | | |
+|  | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -69,7 +69,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse :  la méthode `erreur()` du contrôleur de base est publique car elle est appelée depuis l'extérieur de la classe. Quand on regroupe la validation, on n'a qu'une seule surce de verite et on peut egalement reutiliser cette validation dans une autre controlleur plus tard.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
