@@ -6,6 +6,8 @@ use Throwable;
 
 class Pret
 {
+    private const DUREE_MAX_JOURS = 14;
+
     public static function trouver(int $id): array|false
     {
         $stmt = Database::connexion()->prepare('SELECT * FROM prets WHERE id = ?');
@@ -37,6 +39,8 @@ class Pret
         } elseif ($pret['date_retour'] < $pret['date_sortie']) {
             // Les dates sont au format AAAA-MM-JJ : on peut les comparer comme du texte
             $erreurs[] = "Le retour prévu ne peut pas être antérieur à la date de sortie.";
+        } elseif ($pret['date_retour'] > date('Y-m-d', strtotime($pret['date_sortie'] . ' +' . self::DUREE_MAX_JOURS . ' days'))) {
+            $erreurs[] = 'Un prêt ne peut pas dépasser ' . self::DUREE_MAX_JOURS . ' jours.';
         }
         // On revérifie en base : la liste affichée a pu changer ou être modifiée
         if (!Equipement::estDisponible($pret['equipement_id'])) {

@@ -65,6 +65,14 @@ try {
             === ["Le retour prévu ne peut pas être antérieur à la date de sortie."],
         'valider() refuse un retour antérieur à la sortie'
     );
+    verifier(
+        Pret::valider(array_merge($pret, ['date_retour' => '2026-12-24'])) === [],
+        'valider() accepte un prêt de 14 jours exactement'
+    );
+    verifier(
+        Pret::valider(array_merge($pret, ['date_retour' => '2026-12-25'])) === ['Un prêt ne peut pas dépasser 14 jours.'],
+        'valider() refuse un prêt de 15 jours'
+    );
 
     // --- Pret : enregistrement ---
     verifier(Pret::enregistrer($pret) === true, 'enregistrer() accepte un équipement disponible');

@@ -49,7 +49,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 11h22 | | implementation AccueilController | | |
 | 11h55 | | implementation EquipementController, PretController | | |
 | 7h40 | 4 | implementation script test | | |
-| | 5 | | | |
+| 7h50 | 5 | experiences A et B | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -82,6 +82,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
 > Réponse :
+> - Un seul fichier de l'application : `app/Models/Pret.php` (méthode `valider()`). `tests/modeles.php` pour verification (14 jours accepté, 15 jours refusé), donc 2 fichiers au total.
+> - Dans la séance 2, il aurait aussi fallu modifier un seul fichier, `formulaire.php`. L'effort d'écriture est donc presque le même, mais ce fichier mélange la validation, le SQL et le HTML, et la règle se teste seulement à la main dans le navigateur. De plus, si une deuxième page créait des prêts, il faudrait y recopier la règle.
 
 ---
 
@@ -99,9 +101,9 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : `valider()` refuse un retour prévu plus de 14 jours après la sortie. 2 fichiers : `app/Models/Pret.php` (la règle) et `tests/modeles.php` (2 vérifications).
+- **Même modification dans la séance 2 : fichiers concernés** : 1 fichier, `formulaire.php` (fonction `validate_form()`), sans test automatisé possible facilement.
+- **Conclusion sur la séparation des responsabilités** : pour cette petite règle, le nombre de fichiers ne baisse pas. Le gain est on sait tout de suite où modifier, on ne risque pas de casser l'affichage, la règle est testée automatiquement et elle sert à tous les contrôleurs.
 
 ---
 
