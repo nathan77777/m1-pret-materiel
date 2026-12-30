@@ -43,8 +43,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 11h18 | | `vue()` remplacée par `afficher($gabarit, $donnees, $titre)` : deux rendus avec `Flight::render()`, la vue de contenu étant stockée dans `$contenu` puis insérée dans `layout.php` | | |
 | 11h18 | | redirection avec `Flight::redirect()` après un prêt ou un retour, suppression de `rediriger()` | `Flight::redirect()` n'arrête pas le script | `return` après la redirection dans `enregistrer()` (aide de l'IA) |
 | 11h51 | | page introuvable avec `Flight::map('notFound', ...)` ; ajout des routes `/prets` (formulaire, enregistrement, retards, retour) | | |
-| | 4 | | | |
-| | 5 | | | |
+| 12h | 4 | completion tableau de comparaison | | |
+| 14h42 | 5 | lecture de router, route et engine dans vendor, reponse a la question | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -76,7 +76,12 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : les deux routeurs repondent 405 quand l'adresse existe mais pas avec cette methode et 404 quand l'adresse n'existe pas. Les differences sont :
+> - la casse : Flight l'ignore par défaut (`/EQUIPEMENTS/2` répond 200), alors que l'expression de mon routeur en tenait compte (404) ;
+> - les paramètres d'URL : mon routeur les convertissait en `int` avec `intval`, Flight les transmet en `string` ;
+> - les contraintes : mon routeur imposait toujours des chiffres (`{id}` devenait `\d+`), Flight permet de choisir l'expression (`@id:[0-9]+`) et accepte n'importe quel segment sans contrainte.
+>
+> La lecture du code source montre ce que fait réellement la version installe : l'expression reguliere construite, les comportements par defaut (casse ignorée, `/` final accepte) et l'endroit exact ou le choix entre 404 et 405 est fait. Elle permet de verifier la documentation au lieu de la croire.
 
 ---
 
@@ -97,9 +102,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : `vendor/flightphp/core/flight/net/Route.php`, lignes 151 à 162 (methode `matchUrl()`). `@id:[0-9]+` devient `(?P<id>[0-9]+)` ; l'expression complete est teste ligne 167.
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : 405. La decision est dans `vendor/flightphp/core/flight/Engine.php`, lignes 698 à 705 : l'adresse correspond mais pas la methode, donc Flight appelle `methodNotFound()` (remplace par la notre dans `config/routes.php`). La route concerne est reperee dans `net/Router.php`, lignes 285 a 290.
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : 303 (`Engine.php`, ligne 928, `_redirect()`), le meme que dans `rediriger()` de la seance 4.
 
 ---
 
