@@ -59,7 +59,20 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+> Réponse : 
+> Tableau de comparaison:
+> | Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes de code supprimées (estimation) |
+> |---|---|---|---|
+> | Lecture de la méthode et du chemin | la logique se fait dans Router.php qui parse le chemin, cherche la ligne de route correspondante et appelle la methode en convertissant le parametre en (int) | Flight gere la liaison entre les routes et les controlleurs nativement grace a Flight::route() mais il n'ajoute que le format string comme parametre vers les methodes du controlleur | 60 lignes (le contenu Router entier) |
+> | Correspondance des routes | [methode, motif, [controlleur, methode]] | [endpoint combine (methode + motif), [controlleur, methode]] | aucune |
+> | Paramètres d'URL | charge en int dans les methodes du controlleur | charge en string dans le param du controlleur | aucune |
+> | Lecture de GET et POST | charge par les fonctions requete->get() et requete->post() | charge par Flight::request()->query et Flight::request()->data | aucune |
+> | Rendu des vues | utilise ob_stat() et ob_get_clean() pour stocker temporairement en memoire la vue | utilise Flight::render() | 2 a 4 lignes |
+> | Réponses 404 et 405 | Erreurs gerees par Router.php | Erreurs directement geres par Flight dans routes | 10 lignes |
+> | Redirection | fonction rediriger() | directement avec Flight redirect | environ 5 lignes |
+> | Chargement des classes | se faisait par autoload.php ecrit manuellement | se fait par autoload de vendor | environ 10 lignes (fichier autoload) |
+>
+> -> conclusion: Flight facilite l'integration entre couches metiers comme l'integration et la liaison entre routages et logique metier. Les elementes restant a faire etant la creation des vues, l'ecriture des requetes le les logique metiers elles-memes.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
