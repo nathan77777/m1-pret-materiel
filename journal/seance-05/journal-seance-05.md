@@ -36,7 +36,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 10h25 | 1 | modification composer.jon | | |
-| | 2 | | | |
+| 10h38 | 2 | écriture des routes avec `Flight::route()` dans `config/routes.php` : `/`, `/equipements`, `/equipements/@id:[0-9]+` | avec `@id:int`, `/equipements/1` renvoie 404 : le texte après `:` est une expression régulière | `@id:[0-9]+` (aide de l'IA, échange n° 1) |
+| 10h45 | | point d'entrée `public/index.php` : chemin des vues, inclusion des routes, `Flight::start()` | | |
+| 10h52 | | ajustement des contrôleurs : `accueil()` renommée `index()`, recherche lue avec `Flight::request()->query`, constructeur supprimé de `Controller`, `$id` reçu en `string` puis converti dans `detail()` | erreur 500 sur les trois routes | contrôleurs adaptés à la façon dont Flight les appelle (aide de l'IA, voir section 6) |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -91,12 +93,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie 2 / niveau 1** :
+- **Essai seul avant le prompt (durée, résultat)** : 10minutes, code complete avec quelques erreurs
+- **Prompt envoyé** : « Tu pourrais relire @seance-05/config/routes.php et @seance-05/app/Controllers/EquipementController.php pour verifier si c'est correct ? »
+- **Réponse retenue (résumé)** : quatre problèmes signalés :
+  1. Flight passe un objet `flight\Engine` au constructeur des contrôleurs, alors que `Controller` attend un `App\Core\Request` (`TypeError`).
+  2. Dans `@id:int`, le texte après `:` est une expression régulière : `/equipements/1` renvoie 404. Il faut écrire `@id:[0-9]+`.
+  3. La route `/` appelle `index`, mais la méthode de la séance 5 s'appelle encore `accueil` (le renommage a été fait dans `seance-04`).
+  4. La recherche lit le paramètre `q`, alors que le champ du formulaire s'appelle `reference`.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : l'IA a simulé des requêtes (`TypeError` et 404 sur `/equipements/1` reproduits) et lu `Dispatcher.php` de Flight.
 - **Apprentissage (une phrase, avec vos mots)** :
 
 ### Échange n° 2
@@ -119,7 +125,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Erreur 500 sur `GET /`, `GET /equipements` et `GET /equipements/1`. `TypeError: App\Core\Controller::__construct(): Argument #1 ($request) must be of type App\Core\Request, flight\Engine given, called in ...\vendor\flightphp\core\flight\core\Dispatcher.php on line 341` (`app/Core/Controller.php`, ligne 8) | Flight crée lui-même le contrôleur et passe son objet `flight\Engine` au constructeur, alors que celui-ci attendait le `Request` que fournissait notre ancien routeur | suppression du constructeur et de la propriété `$requete` ; la requête est lue avec `Flight::request()` | vérifier qui instancie les contrôleurs quand on remplace le routeur. Pour voir le message derrière un 500 : `Flight::set('flight.handle_errors', false);` avant `Flight::start()` |
+| Erreur 500 sur `GET /equipements/1`, apparue après la première correction. `TypeError: App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given, called in ...\vendor\flightphp\core\flight\core\Dispatcher.php on line 344` (`app/Controllers/EquipementController.php`, ligne 21) | Flight transmet les paramètres d'URL sous forme de chaînes ; notre routeur les convertissait avec `intval` | `detail(string $id)` puis `$id = (int) $id;` | recevoir les paramètres d'URL en `string` et les convertir dans le contrôleur |
 
 ---
 

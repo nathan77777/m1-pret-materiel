@@ -3,13 +3,6 @@ namespace App\Core;
 
 class Controller
 {
-    protected Request $requete;
-
-    public function __construct(private Request $request)
-    {
-        $this->requete = $request;
-    }
-
 
     // vue('liste', ['equipements' => $equipements], 'Équipements') affiche templates/liste.php dans layout.php
     public function vue(string $gabarit, array $donnees = [], string $titre = ''): void
