@@ -10,6 +10,6 @@ class AccueilController
     public function index(): void
     {
         $nbParEtat = Equipement::decompte();
-        vue('accueil', ["pageActive" => "accueil", "nbParEtat" => $nbParEtat], "Pret Materiel");
+        afficher('accueil', ["pageActive" => "accueil", "nbParEtat" => $nbParEtat], "Pret Materiel");
     }
 }

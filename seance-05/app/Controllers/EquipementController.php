@@ -14,7 +14,7 @@ class EquipementController
     {
         $recherche = trim((string) (Flight::request()->query->reference ?? ''));
         $equipements = Equipement::tous($recherche);
-        vue('liste', ["pageActive" => "liste", "equipements" => $equipements, "reference" => $recherche], 'Équipements');
+        afficher('liste', ["pageActive" => "liste", "equipements" => $equipements, "reference" => $recherche], 'Équipements');
     }
 
     public function detail(string $id): void
@@ -26,6 +26,6 @@ class EquipementController
         }
 
         $prets = Pret::getPrets($id);
-        vue('detail', ["pageActive" => "liste", "equipement" => $equipement, "prets" => $prets], 'Détail');
+        afficher('detail', ["pageActive" => "liste", "equipement" => $equipement, "prets" => $prets], 'Détail');
     }
 }

@@ -23,33 +23,21 @@ function url(string $chemin = '/', array $parametres = []): string
     return $parametres === [] ? $adresse : $adresse . '?' . http_build_query($parametres);
 }
 
-// vue('liste', ['equipements' => $equipements], 'Équipements') affiche app/Views/liste.php dans layout.php
-function vue(string $gabarit, array $donnees = [], string $titre = ''): void
+// afficher('liste', ['equipements' => $equipements], 'Équipements') affiche app/Views/liste.php dans layout.php
+function afficher(string $gabarit, array $donnees = [], string $titre = ''): void
 {
-    extract($donnees, EXTR_SKIP);
-    // ob_start() dit à PHP : au lieu d'envoyer l'affichage du gabarit, garde-le en mémoire, jusqu'à ce que ob_get_clean() me le rende pour le placer dans le layout.
-    ob_start();
-    require RACINE . '/app/Views/' . $gabarit . '.php';
-    // recupere le texte garde en memoire et arrete la capture
-    $contenu = ob_get_clean();
-
-    // layout.php utilise $titre et $contenu
-    require RACINE . '/app/Views/layout.php';
+    // 1er rendu : la vue de contenu n'est pas envoyée, elle est stockée dans la variable $contenu
+    Flight::render($gabarit, $donnees, 'contenu');
+    // 2e rendu : layout.php insère $contenu ($donnees reste disponible, dont $pageActive)
+    Flight::render('layout', ['titre' => $titre]);
 }
 
 // never : la fonction ne rend jamais la main, elle se termine toujours par exit
-function rediriger(string $chemin): never
-{
-    // 303 : apres un POST, le navigateur doit charger la nouvelle adresse en GET
-    header('Location: ' . url($chemin), true, 303);
-    exit;
-}
-
 function erreur(int $code, string $message): never
 {
     http_response_code($code);
     // affichage de la page d'erreur dans le layout, sans lien actif dans le menu
-    vue('erreur', ['pageActive' => '', 'code' => $code, 'message' => $message], "Erreur $code");
+    afficher('erreur', ['pageActive' => '', 'code' => $code, 'message' => $message], "Erreur $code");
     exit;
 }
 

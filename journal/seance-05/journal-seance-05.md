@@ -39,7 +39,10 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 10h38 | 2 | écriture des routes avec `Flight::route()` dans `config/routes.php` : `/`, `/equipements`, `/equipements/@id:[0-9]+` | avec `@id:int`, `/equipements/1` renvoie 404 : le texte après `:` est une expression régulière | `@id:[0-9]+` (aide de l'IA, échange n° 1) |
 | 10h45 | | point d'entrée `public/index.php` : chemin des vues, inclusion des routes, `Flight::start()` | | |
 | 10h52 | | ajustement des contrôleurs : `accueil()` renommée `index()`, recherche lue avec `Flight::request()->query`, constructeur supprimé de `Controller`, `$id` reçu en `string` puis converti dans `detail()` | erreur 500 sur les trois routes | contrôleurs adaptés à la façon dont Flight les appelle (aide de l'IA, voir section 6) |
-| | 3 | | | |
+| 11h16 | 3 | contrôleurs transformés en classes simples sans héritage ; `vue()`, `rediriger()` et `erreur()` déplacées de la classe `Controller` (supprimée) vers `app/helpers.php` ; ajout de `champ()` pour lire les champs POST | `PretController` utilisait encore `$this->requete`, qui n'existe plus | lecture avec `Flight::request()->data` dans `champ()` (aide de l'IA) |
+| 11h18 | | `vue()` remplacée par `afficher($gabarit, $donnees, $titre)` : deux rendus avec `Flight::render()`, la vue de contenu étant stockée dans `$contenu` puis insérée dans `layout.php` | | |
+| 11h18 | | redirection avec `Flight::redirect()` après un prêt ou un retour, suppression de `rediriger()` | `Flight::redirect()` n'arrête pas le script | `return` après la redirection dans `enregistrer()` (aide de l'IA) |
+| 11h51 | | page introuvable avec `Flight::map('notFound', ...)` ; ajout des routes `/prets` (formulaire, enregistrement, retards, retour) | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -68,14 +71,14 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | 200 -> page d'accueil | oui |
+| `GET /equipements/2` | 200 -> page de detail de l'equipement 2 | oui |
+| `GET /equipements/abc` | 404 -> page introuvable | oui |
+| `GET /equipements/999` | 404 -> page d'equipement introuvable | oui |
+| `POST /prets/nouveau` avec des données invalides | 200 -> redirection sur le formulaire avec liste d'erreurs | oui |
+| `POST /prets/nouveau` avec des données valides (code de redirection) |  | |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | 200 -> pret enregistre et redireation vers la liste d'equipements | oui |
+| `php tests/modeles.php` | toutes les fonctions de test marchent comme avant | oui |
 
 ---
 

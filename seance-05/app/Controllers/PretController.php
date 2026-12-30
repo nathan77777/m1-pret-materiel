@@ -2,6 +2,8 @@
 
 namespace App\Controllers;
 
+use Flight;
+
 use App\Models\Equipement;
 use App\Models\Pret;
 
@@ -28,7 +30,9 @@ class PretController
         $erreurs = Pret::valider($pret);
         if ($erreurs === []) {
             if (Pret::enregistrer($pret)) {
-                rediriger('/equipements');
+                Flight::redirect('/equipements');
+                // redirect() n'arrête pas le script
+                return;
             }
             $erreurs[] = "Cet équipement n'est plus disponible.";
         }
@@ -39,7 +43,7 @@ class PretController
     public function retards(): void
     {
         $prets = Pret::enRetard();
-        vue('retards', ["pageActive" => "retards", "prets" => $prets], 'Prêts en retard');
+        afficher('retards', ["pageActive" => "retards", "prets" => $prets], 'Prêts en retard');
     }
 
     public function retour(string $id): void
@@ -54,12 +58,12 @@ class PretController
             // 409 : la demande est correcte, mais elle contredit l'état actuel du prêt
             erreur(409, 'Ce prêt est déjà rendu.');
         }
-        rediriger('/equipements/' . $pret['equipement_id']);
+        Flight::redirect('/equipements/' . $pret['equipement_id']);
     }
 
     private function afficherFormulaire(array $erreurs = []): void
     {
         $equipements = Equipement::disponibles();
-        vue('formulaire', ["pageActive" => "formulaire", "erreurs" => $erreurs, "equipements" => $equipements], 'Nouveau prêt');
+        afficher('formulaire', ["pageActive" => "formulaire", "erreurs" => $erreurs, "equipements" => $equipements], 'Nouveau prêt');
     }
 }
