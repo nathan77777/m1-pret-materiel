@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☒ | ☐ | ☐ |
+| Déclarer des routes avec contraintes | ☐ | ☒ | ☐ | ☐ |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☒ | ☐ | ☐ |
+| Lire le code source d'une bibliothèque | ☒ | ☐ | ☐ | ☐ |
+| Comparer code maison et framework | ☐ | ☒ | ☐ | ☐ |
 
 Rappelez les trois éléments de code écrits à la main que vous aviez notés à la fin de la séance 4.
   1. le routeur (Router.php)
@@ -128,13 +128,17 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie / niveau** : Partie 5
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
+- **Prompt envoyé** (résumé) : « Comment tester `GET /prets/3/retour` alors que curl ne marche pas, et où Flight décide-t-il du code de réponse ? »
 - **Réponse retenue (résumé)** :
+  1. Sous PowerShell, `curl` est un alias de `Invoke-WebRequest` : il faut écrire `curl.exe -i`.
+  2. `GET /prets/3/retour` répond 405. Le routeur (`net/Router.php`, lignes 285 à 290) retient la route dont l'adresse correspond mais pas la méthode, puis `Engine.php` (lignes 698 à 705) appelle `methodNotFound()` au lieu de `notFound()`.
+  3. `@id:[0-9]+` devient `(?P<id>[0-9]+)` dans `net/Route.php` (lignes 151 à 162).
+  4. Réponses rédigées pour la question de la partie 5 et la section 4 (différences avec le routeur de la séance 4, redirection 303).
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Apprentissage (une phrase, avec vos mots)** : Flight a son propre version de Router, un peu similaire a celui qu'on a ecrit avant.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -171,36 +175,36 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Composer permet d'utiliser des dependances deja existante afin de faciliter le developpement des fonctionnalites.
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> composer.lock doit etre versionner car c'est celui qui gere les versions des dependances, cependant vendor peut etre genere automatiquement par composer install si on en a besoin.
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> a l'aide de son propre Router integre dans router.php.
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> dans notre routeur fait maison, une difference de comportement c'est le cast du parametre vers la methode du controlleur (en int) qui est en string pour Flight. 
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> 1- les requetes SQL et la gestion des modeles, 2- les vues affichage html
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> utiliser le micro-framework si on veut developper rapidement une application moyenne avec une structure MVC. A eviter si c'est une application tres simple ou tres complexe. 
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : le routage: comment Flight recupere la requete, le faire correspondre a un controlleur et executer la methode.
+- **Une notion encore floue** : les autres facons de gestion de chemin
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : la fonction `route()` dans `flight\net\Router.php`
+- **Part du travail assistée par l'IA** (estimation en %) : 50%
 - **Résultat de l'installation de Docker (pour la séance 6)** :
   1.
   2.
@@ -211,20 +215,20 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☒ | ☐ |
+| Déclarer des routes avec contraintes | ☐ | ☒ | ☐ | ☐ |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☒ | ☐ | ☐ |
+| Lire le code source d'une bibliothèque | ☐ | ☒ | ☐ | ☐ |
+| Comparer code maison et framework | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-05/` du dépôt public
-- [ ] Captures dans `journal/seance-05/captures/`
-- [ ] Sources placées dans `seance-05/`, commits poussés
+- [x] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-05/` du dépôt public
+- [x] Captures dans `journal/seance-05/captures/`
+- [x] Sources placées dans `seance-05/`, commits poussés
 - [ ] Tag `seance-05` créé et poussé
