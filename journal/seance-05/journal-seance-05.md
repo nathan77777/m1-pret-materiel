@@ -45,7 +45,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 11h51 | | page introuvable avec `Flight::map('notFound', ...)` ; ajout des routes `/prets` (formulaire, enregistrement, retards, retour) | | |
 | 12h | 4 | completion tableau de comparaison | | |
 | 14h42 | 5 | lecture de router, route et engine dans vendor, reponse a la question | | |
-| | 6 | | | |
+| 15h | 6 | Défi A - API JSON : contrôleur `ApiEquipementController`, routes `GET /api/equipements` et `GET /api/equipements/@id` avec `Flight::json()`, test avec `curl.exe -i` | avec la contrainte `[0-9]+`, `/api/equipements/abc` aurait renvoyé la page 404 en HTML | route sans contrainte, identifiant vérifié avec `ctype_digit()` dans le contrôleur |
 
 ### Questions posées par le TP
 
@@ -153,10 +153,17 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : A, API JSON.
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
+  1. création du contrôleur `app/Controllers/ApiEquipementController.php` avec `liste()` et `detail()`, qui réutilisent le modèle `Equipement` et répondent avec `Flight::json()` ;
+  2. ajout des routes `GET /api/equipements` et `GET /api/equipements/@id` dans `config/routes.php` ;
+  3. pour un identifiant inconnu, réponse 404 avec `{"erreur":"Équipement introuvable"}`. La route n'a pas de contrainte `[0-9]+` : le contrôleur vérifie l'identifiant avec `ctype_digit()`, pour que `/api/equipements/abc` reçoive aussi une erreur en JSON et non la page HTML.
+- **Résultat** (captures dans `journal/seance-05/captures/`) : `/api/equipements/3` répond 200 avec l'équipement en JSON, `/api/equipements/999` répond 404 avec le message JSON.
+
+  ![Test de l'API JSON avec curl.exe](captures/test_json_defiA.png)
 - **Limites constatées** :
+  - l'API est en lecture seule
+  - une adresse inexistante renvoie encore une page HTML
 
 ---
 
