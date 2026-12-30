@@ -52,7 +52,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : c'est l'engine de Flight qui cree l'objet controller. Le serveur retourne une erreur 500 quand on declare une methode avec un paramètre `int $id` dqns le controleur: "Argument #1 ($id) must be of type int, string given, called in ...\vendor\flightphp\core\flight\core\Dispatcher.php on line 344`" -> explication: Flight charge automatiquement les parametre des requete sous format string vers les methodes du controlleur, donc mettre un type int dans le parametre retourne une erreur; il faut plutot caster en int dans le code.
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
