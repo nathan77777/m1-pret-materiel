@@ -35,7 +35,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 10h25 | 1 | modification composer.jon | | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -46,7 +46,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
-> Réponse :
+> Réponse : `composer.lock` contient les versions exactes des dependance installees. On versionne ce fichier car la commande `composer install` a besoin de ce fichier pour connaitre quelle version de dependance installer lors de son activation.  `composer install` installe les dependances dans l'application, donc elles n'existent pas encore, mais `composer update` mets a jour les dependances deja existante.
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
