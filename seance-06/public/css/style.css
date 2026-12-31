@@ -1,0 +1,20 @@
+/* Défi B : charte ITU (bleu #222E76, vert #76B729) */
+
+:root {
+  --bs-primary: #222E76;
+  --bs-primary-rgb: 34, 46, 118;
+  --bs-success: #76B729;
+  --bs-success-rgb: 118, 183, 41;
+}
+
+.btn-primary {
+  --bs-btn-bg: #222E76;
+  --bs-btn-border-color: #222E76;
+  --bs-btn-hover-bg: #1b255e;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #222E76;
+  --bs-btn-border-color: #222E76;
+  --bs-btn-hover-bg: #222E76;
+}
