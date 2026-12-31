@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | `https://github.com/nathan77777/m1-pret-materiel.git` | |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 11h05 |
 | **Système et version de Docker** | Windows / Docker 29.10.2 |
 
 ---
@@ -59,7 +59,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 |---|---|---|---|---|
 | 10h04 | 1 | lancement des commades docker + interpretation | | |
 | 10h32 | 2 | creation des fichier et completion de codes + ecriture d'explications dans le journal | | |
-| | 3 | | | |
+| 11h00 | 3 | creation de `docker-compose.yml` (service `web`, port 8080:80, variable `DB_FILE`, volume `donnees`) + adaptation de `config/config.php` avec `getenv()` + tests de `up --build`, `down` et `down -v` (aide de l'IA, voir section 5) | garder l'application utilisable sans Docker et les tests sur leur base temporaire | `getenv('DB_FILE') ?:` suivi du chemin local par defaut, en gardant `defined('DB_FILE')` devant |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -81,7 +81,8 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
-> Réponse :
+> Réponse : La configuration vient de l'environnement plutot que le code car l'environnement peut varier d'une machine a une autre ce qui veut dire qu'on devrait modifier le code lors de chaque migration.
+> la difference entre `docker compose down` et `docker compose down -v` c'est que `docker compose down -v` supprime les conteneurs et les volumes tandis que `docker compose down` et `docker compose down` supprime les conteneurs seulement. 
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
@@ -196,6 +197,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** : construction de l'image et lancement du conteneur testés par l'IA : base créée au démarrage, `/` et `/equipements` répondent 200, `/composer.json` répond 404.
 - **Apprentissage (une phrase, avec vos mots)** : sur entrypoint.sh: c'est la partie qui initialise la base, lance par dockerfile
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 3 / niveau 2
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : « donnes-moi l'instruction pour premettre de de creer un docker-compose qui orchestre les services suivants: service web construit par le dockerfile, configuration par environnement et stockage de volumes »
+- **Réponse retenue (résumé)** : `docker-compose.yml` : service `web` construit avec `build: .`, port `8080:80`, variable `DB_FILE` dans `environment`, volume nommé `donnees` monté sur `/var/www/html/data`. L'IA a modifié `config/config.php` pour lire `DB_FILE` avec `getenv()`, avec le chemin local par défaut + explication en commentaire.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : `/` et `/equipements` répondent 200 sur le port 8080 ; un prêt créé est conservé après `down` puis `up`, et supprimé après `down -v` ; la base est créée au premier démarrage seulement ; sans Docker, `/equipements` répond 200 et `php tests/modeles.php` donne 23 / 23.
+- **Apprentissage (une phrase, avec vos mots)** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
