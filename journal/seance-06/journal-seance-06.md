@@ -58,7 +58,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 10h04 | 1 | lancement des commades docker + interpretation | | |
-| | 2 | | | |
+| 10h32 | 2 | creation des fichier et completion de codes + ecriture d'explications dans le journal | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -75,6 +75,9 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
 > Réponse :
+> - **Copier `composer.json` et `composer.lock` avant le code** : Docker construit l'image couche par couche et réutilise une couche tant que ses entrées n'ont pas changé. Ces deux fichiers changent rarement, alors que le code change souvent. Ainsi, quand on modifie une vue, la couche `composer install` reste en cache et les dependances ne sont pas retelecharges.
+> - **Deuxième construction sans modification** : rien n'est recalculé, les étapes sont marquées `CACHED` et la construction prend quelques secondes (environ 5 s observées).
+> - **Pourquoi Apache sert `public/`** : seuls `index.php` et les fichiers publics (CSS) doivent être accessibles depuis le navigateur. Si Apache servait la racine du projet, on pourrait demander directement `composer.json`, `schema.sql` ou même télécharger la base `data/pret.sqlite`.
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
@@ -87,6 +90,63 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
 > Réponse :
+
+### Explication fichiers Docker
+
+```bash
+cd seance-06
+docker build -t pret-materiel .
+docker run --rm -p 8080:80 pret-materiel
+```
+
+#### `seance-06/Dockerfile`
+
+| Ligne | Instruction | Explication |
+|---|---|---|
+| 1 | `FROM php:8.3-apache` | Image de départ : PHP 8.3 avec le serveur Apache déjà installé. |
+| 3 | `ENV APACHE_DOCUMENT_ROOT=/var/www/html/public` | Variable d'environnement qui indique le dossier à servir. |
+| 4 | `RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' .../*.conf` | Remplace `/var/www/html` par le dossier `public/` dans la configuration des sites Apache. `-i` modifie les fichiers sur place, `!` sert de séparateur car les chemins contiennent des `/`. |
+| 5 | `COPY docker/apache.conf .../conf-available/application.conf` | Copie ma configuration Apache dans l'image, sous le nom `application.conf`. |
+| 6 | `RUN a2enconf application` | Active cette configuration (`a2enconf` = *Apache 2 enable configuration*). |
+| 8 | `RUN apt-get update \` | Met à jour la liste des paquets Debian. |
+| 9 | `&& apt-get install -y --no-install-recommends git unzip \` | Installe `git` et `unzip`, dont Composer a besoin pour récupérer les dépendances. `-y` répond oui automatiquement, `--no-install-recommends` évite les paquets facultatifs. |
+| 10 | `&& rm -rf /var/lib/apt/lists/*` | Supprime la liste des paquets pour alléger l'image. |
+| 11 | `COPY --from=composer:2 /usr/bin/composer /usr/bin/composer` | Récupère le programme Composer depuis l'image officielle `composer:2`. |
+| 13 | `WORKDIR /var/www/html` | Dossier de travail pour les instructions suivantes et pour le conteneur. |
+| 15 | `COPY composer.json composer.lock ./` | Copie seulement la liste des dépendances, pour profiter du cache. |
+| 16 | `RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist` | Installe les versions exactes du `composer.lock`, sans les outils de développement, sans exécuter de scripts et sans générer l'autoloader (le code n'est pas encore là). `--prefer-dist` télécharge des archives. |
+| 18 | `COPY . .` | Copie le reste du projet, sauf ce qui est listé dans `.dockerignore` (dont `vendor/` et la base SQLite). |
+| 19 | `RUN composer dump-autoload --optimize \` | Génère l'autoloader, maintenant que les classes de `app/` sont présentes. |
+| 20 | `&& mkdir -p data \` | Crée le dossier de la base s'il n'existe pas. |
+| 21 | `&& chown -R www-data:www-data data` | Donne ce dossier à l'utilisateur d'Apache, pour qu'il puisse écrire dans la base. |
+| 23 | `COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh` | Copie le script de démarrage dans un dossier du `PATH`. |
+| 24 | `RUN chmod +x /usr/local/bin/entrypoint.sh` | Rend le script exécutable. |
+| 26 | `EXPOSE 80` | Documente le port écouté par Apache. La publication se fait avec `-p 8080:80`. |
+| 27 | `ENTRYPOINT ["entrypoint.sh"]` | Programme lancé à chaque démarrage du conteneur. |
+| 28 | `CMD ["apache2-foreground"]` | Argument passé à l'entrypoint : lancer Apache au premier plan, pour que le conteneur reste actif. |
+
+#### `docker/apache.conf`
+
+| Ligne | Instruction | Explication |
+|---|---|---|
+| 1 | `<Directory /var/www/html/public>` | Début des règles qui s'appliquent au dossier `public/`. |
+| 2 | `AllowOverride None` | Apache ignore les fichiers `.htaccess` ; toute la configuration est ici. |
+| 3 | `Require all granted` | Tous les visiteurs ont le droit d'accéder à ce dossier. |
+| 4 | `FallbackResource /index.php` | Si l'URL ne correspond à aucun fichier (ex. `/equipements`), la requête est donnée à `index.php`, où Flight choisit la route. |
+| 5 | `</Directory>` | Fin du bloc. |
+
+#### `docker/entrypoint.sh`
+
+| Ligne | Instruction | Explication |
+|---|---|---|
+| 1 | `#!/bin/sh` | Le script est exécuté par le shell `sh`. |
+| 2 | `set -e` | Arrête le script dès qu'une commande échoue. |
+| 4 | `cd /var/www/html` | Se place dans le dossier de l'application. |
+| 6 | `if [ ! -f "${DB_FILE:-data/pret.sqlite}" ]; then` | Teste si le fichier de la base est absent. `${DB_FILE:-...}` prend la variable `DB_FILE` si elle est définie, sinon `data/pret.sqlite`. |
+| 7 | `echo "Première exécution : création de la base"` | Affiche un message dans les logs. |
+| 8 | `runuser -u www-data -- php init.php` | Crée la base avec l'utilisateur `www-data`, pour qu'Apache puisse ensuite la modifier. |
+| 9 | `fi` | Fin du `if`. |
+| 11 | `exec "$@"` | Remplace le script par la commande reçue (`apache2-foreground`). Apache devient le processus principal et reçoit les signaux d'arrêt de `docker stop`. |
 
 ---
 
@@ -129,13 +189,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 2 / niveau 1 
+- **Essai seul avant le prompt (durée, résultat)** : explications sur les parties que je comprends
+- **Prompt envoyé** : « Donnes une explication precise pour chaque lignes manquates des fichiers apache, entrypoint et Dockerfile »
+- **Réponse retenue (résumé)** : trois tableaux (ligne, instruction, explication) rédigés par l'IA pour `Dockerfile`, `docker/apache.conf` et `docker/entrypoint.sh`, repris dans la section 2 « Explication fichiers Docker ».
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : construction de l'image et lancement du conteneur testés par l'IA : base créée au démarrage, `/` et `/equipements` répondent 200, `/composer.json` répond 404.
+- **Apprentissage (une phrase, avec vos mots)** : sur entrypoint.sh: c'est la partie qui initialise la base, lance par dockerfile
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
