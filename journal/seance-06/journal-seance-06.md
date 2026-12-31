@@ -60,7 +60,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | 10h04 | 1 | lancement des commades docker + interpretation | | |
 | 10h32 | 2 | creation des fichier et completion de codes + ecriture d'explications dans le journal | | |
 | 11h00 | 3 | creation de `docker-compose.yml` (service `web`, port 8080:80, variable `DB_FILE`, volume `donnees`) + adaptation de `config/config.php` avec `getenv()` + tests de `up --build`, `down` et `down -v` (aide de l'IA, voir section 5) | garder l'application utilisable sans Docker et les tests sur leur base temporaire | `getenv('DB_FILE') ?:` suivi du chemin local par defaut, en gardant `defined('DB_FILE')` devant |
-| | 4 | | | |
+| 11h23 | 4 | experience A | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -87,6 +87,8 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
 > Réponse :
+> - **Emplacement du volume** : c'est stocke dans la partition Linux wsl dans `/var/www/html/data` par Docker Desktop.
+> - **Données qui méritent un volume** : la base SQLite `data/pret.sqlite` (équipements et prêts), car elle est modifiée pendant l'utilisation et ne peut pas être reconstruite. Le code, `vendor/` et `schema.sql` n'en ont pas besoin : ils sont dans l'image et peuvent être recréés avec `docker compose build`.
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
@@ -168,6 +170,9 @@ docker run --rm -p 8080:80 pret-materiel
 ## 4. Expériences A et B (parties 4 et 5)
 
 - **Expérience A : résultat avec volume, avec `down -v`, sans volume** :
+> résultat avec volume: le pret est enregistre quand on relance `docker compose up -d`
+> résultat avec `down -v`: le volume est supprime, re-creation de la base de donnes et re-lancement du script init lors de l'execution de `docker compose up -d`. Message de l'entree : `Première exécution : création de la base`, puis `Base cree : 4 équipements`
+> résultat sans volume : le prêt a disparu apres `docker compose down` puis `docker compose up -d`, et la base est recree avec le meme message. La base etait dans le conteneur, donc elle est supprimee avec lui.
 - **Expérience B : durée de la 2e construction sans modification** :
 - **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
 - **Expérience B : taille de l'image et couche la plus lourde** :
