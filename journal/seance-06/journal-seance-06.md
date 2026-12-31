@@ -61,7 +61,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | 10h32 | 2 | creation des fichier et completion de codes + ecriture d'explications dans le journal | | |
 | 11h00 | 3 | creation de `docker-compose.yml` (service `web`, port 8080:80, variable `DB_FILE`, volume `donnees`) + adaptation de `config/config.php` avec `getenv()` + tests de `up --build`, `down` et `down -v` (aide de l'IA, voir section 5) | garder l'application utilisable sans Docker et les tests sur leur base temporaire | `getenv('DB_FILE') ?:` suivi du chemin local par defaut, en gardant `defined('DB_FILE')` devant |
 | 11h23 | 4 | experience A | | |
-| | 5 | | | |
+| 11h29 | 5 | experience B : constructions repetees de l'image, modification d'une vue puis de `composer.json`, lecture de `docker history` et `docker images` (mesures faites par l'IA) | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -92,7 +92,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
-> Réponse :
+> Réponse : `COPY . .` change dès qu'un fichier du projet est modifié, et toutes les couches placées après une couche modifiée sont recalculées. `composer install` serait donc relancé à chaque modification de code, même pour une simple vue, et les dépendances seraient réinstallées pour rien. Dans mes mesures, cette étape prend 5,3 s sur une construction de 11 s, et elle serait plus longue avec davantage de dépendances.
 
 ### Explication fichiers Docker
 
@@ -173,9 +173,13 @@ docker run --rm -p 8080:80 pret-materiel
 > résultat avec volume: le pret est enregistre quand on relance `docker compose up -d`
 > résultat avec `down -v`: le volume est supprime, re-creation de la base de donnes et re-lancement du script init lors de l'execution de `docker compose up -d`. Message de l'entree : `Première exécution : création de la base`, puis `Base cree : 4 équipements`
 > résultat sans volume : le prêt a disparu apres `docker compose down` puis `docker compose up -d`, et la base est recree avec le meme message. La base etait dans le conteneur, donc elle est supprimee avec lui.
-- **Expérience B : durée de la 2e construction sans modification** :
+- **Expérience B : durée de la 2e construction sans modification** : 4,1 s, toutes les étapes sont `CACHED`
 - **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
+> vue (`app/Views/accueil.php`), 5,4 s : `COPY . .` et les étapes suivantes (`composer dump-autoload`, `COPY docker/entrypoint.sh`, `chmod`). `composer install` reste en cache.
+> `composer.json` (ajout d'une description), 11 s : `COPY composer.json composer.lock` et toutes les étapes suivantes, dont `composer install` (5,3 s). Les étapes précédentes (Apache, `apt-get`, copie de Composer) restent en cache.
 - **Expérience B : taille de l'image et couche la plus lourde** :
+> taille de `pret-materiel` : 775 Mo sur le disque (196 Mo compressée, colonne `CONTENT SIZE`)
+> couche la plus lourde : 365 Mo, un `RUN apt-get ...` de l'image de base `php:8.3-apache` (installation des paquets système). Dans mon `Dockerfile`, la plus lourde est l'installation de `git` et `unzip` : 38 Mo.
 
 ---
 
