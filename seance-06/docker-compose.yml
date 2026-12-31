@@ -7,6 +7,13 @@ services:
       DB_FILE: /var/www/html/data/pret.sqlite
     volumes:
       - donnees:/var/www/html/data
+    healthcheck:
+      # PHP peut répondre 200 même après une erreur fatale : on vérifie aussi que la page est complète
+      test: ["CMD-SHELL", "curl -fsS http://localhost/ | grep -q '</html>'"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
 
 volumes:
   donnees:

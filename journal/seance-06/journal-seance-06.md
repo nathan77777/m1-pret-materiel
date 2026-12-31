@@ -62,7 +62,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | 11h00 | 3 | creation de `docker-compose.yml` (service `web`, port 8080:80, variable `DB_FILE`, volume `donnees`) + adaptation de `config/config.php` avec `getenv()` + tests de `up --build`, `down` et `down -v` (aide de l'IA, voir section 5) | garder l'application utilisable sans Docker et les tests sur leur base temporaire | `getenv('DB_FILE') ?:` suivi du chemin local par defaut, en gardant `defined('DB_FILE')` devant |
 | 11h23 | 4 | experience A | | |
 | 11h29 | 5 | experience B : constructions repetees de l'image, modification d'une vue puis de `composer.json`, lecture de `docker history` et `docker images` (mesures faites par l'IA) | | |
-| | 6 | | | |
+| 11h46 | 6 |  défi B, ajout du healthcheck, vérification avec docker compose ps et test d'une panne | le service restait healthy alors que l'application était cassée, car PHP répond 200 même après une erreur fatale. | vérifier aussi le contenu de la page avec grep -q '</html>'. |
 
 ### Questions posées par le TP
 
@@ -233,10 +233,17 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-06/captures/`) :
+- **Défi choisi** (A, B, C ou D) : B. Controle de sante
+- **Démarche suivie** (réalisée avec l'aide de l'IA) :
+  1. Ajout d'un bloc `healthcheck` au service `web` dans `docker-compose.yml` : test de `http://localhost/` avec `curl` depuis le conteneur, toutes les 10 s (`interval`), 3 s maximum par test (`timeout`), 3 échecs avant l'état `unhealthy` (`retries`), 10 s de démarrage tolérées (`start_period`).
+  2. Première version : seul le code HTTP était vérifié. En renommant `vendor/` dans le conteneur pour provoquer une panne, le service restait `healthy`, car PHP affiche l'erreur fatale (`display_errors=1`) et répond quand même 200.
+  3. Correction : `curl -fsS http://localhost/ | grep -q '</html>'` vérifie aussi que la page est complète, puis nouveau test de la panne.
+- **Résultat** (captures dans `journal/seance-06/captures/`) : `docker compose ps` affiche `health: starting` au démarrage, puis `healthy` quand l'application fonctionne, et `unhealthy` quand `vendor/` est absent. L'état redevient `healthy` après réparation.
 - **Limites constatées** :
+  - Docker signale l'état `unhealthy` mais ne redémarre pas le conteneur tout seul.
+  - Seule la page `/` est testée : une panne sur une autre page (ex. l'enregistrement d'un prêt) n'est pas détectée.
+  - La panne n'est pas signalée tout de suite : il faut 3 échecs de suite, soit environ 20 à 30 s.
+  - Chaque test ajoute une ligne `GET /` dans les logs d'Apache.
 
 ---
 
@@ -244,60 +251,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Différence entre une image et un conteneur**
 
-> 
+> une image c'est une reference (une recette), mais un conteneur c'est l'instance utilisable issue de l'image
 
 **2. Rôle d'un volume et exemple de donnée à y placer**
 
-> 
+> le volume sert a stocker des donnes qui ne sont pas principalement reproduisable par l'execution de la creation des conteneurs. On y stocke principalement des donnes metiers ou donnees de transactions.
 
 **3. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**
 
-> 
+> Parce que Dockerfile s'execute ligne par ligne.
 
 **4. Pourquoi lire la configuration dans les variables d'environnement ?**
 
-> 
+> Pour eviter de toucher aux codes , mais aussi pour la securite si on ajoute des mot de passes.
 
 **5. À quoi sert un fichier `.dockerignore` ?**
 
-> 
+> `.dockerignore` sert a ignorer les fichiers inclus lors de la construction et copie vers l'environnement docker.
 
 **6. Un avantage et une limite de Docker pour un projet d'étudiant**
 
-> 
+> pour un projet etudiant, docker permet d'executer une application facilement en chargeant seulement les images utilisees. Cependant Docker peut compliquer ou allourdir l'app si on ne sait pas ou, quand et comment l'utiliser.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : Distinction entre Dockerfile et docker compose
 - **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : (dans docker-compose.yml, ligne 12) test: ["CMD-SHELL", "curl -fsS http://localhost/ | grep -q '</html>'"]
+- **Part du travail assistée par l'IA** (estimation en %) : 50%
 - **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 7** :
+  1. SQLite est un simple fichier lu directement par PHP ; un serveur (MySQL, PostgreSQL) est un programme séparé, donc un deuxième service dans `docker-compose.yml`, joint par le réseau.
+  2. SQLite n'a ni utilisateur ni mot de passe ; un serveur demande un hôte, un port, un utilisateur et un mot de passe, à fournir par variables d'environnement.
+  3. SQLite n'accepte qu'une écriture à la fois sur toute la base ; un serveur est conçu pour gérer plusieurs écritures en même temps.
+- **Question à poser en début de séance 7** : si la base est dans un autre conteneur, comment faire attendre l'application jusqu'à ce que la base soit prête ? Le `healthcheck` peut-il servir à cela ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
-| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
-| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
-| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
-| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+| Lancer et arrêter un conteneur | ☐ | ☐ | ☒ | ☐ |
+| Lire un `Dockerfile` | ☐ | ☐ | ☒ | ☐ |
+| Écrire un fichier Docker Compose | ☐ | ☐ | ☒ | ☐ |
+| Utiliser un volume pour conserver des données | ☐ | ☐ | ☒ | ☐ |
+| Configurer une application par variables d'environnement | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `docker compose up --build` démarre l'application sur `http://localhost:8080`
-- [ ] Données conservées après `docker compose down`, supprimées par `docker compose down -v`
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-06/` du dépôt public
-- [ ] Captures dans `journal/seance-06/captures/`
-- [ ] Sources placées dans `seance-06/`, commits poussés
+- [x] `docker compose up --build` démarre l'application sur `http://localhost:8080`
+- [x] Données conservées après `docker compose down`, supprimées par `docker compose down -v`
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-06/` du dépôt public
+- [x] Captures dans `journal/seance-06/captures/`
+- [x] Sources placées dans `seance-06/`, commits poussés
 - [ ] Tag `seance-06` créé et poussé
